@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LAGET – Elevbedrift | Ås Videregående Skole</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -31,7 +35,7 @@
                 <li><a href="#produkter">Aksessoarer</a></li>
                 <li><a href="#produkter">Interiør</a></li>
                 <li><a href="#produkter">Blomster</a></li>
-                <li><a href="#admin">Admin</a></li>
+                <li><a href="admin.html">Admin</a></li>
                 <li><a href="#om-oss">Om oss</a></li>
             </ul>
             <button class="hamburger" id="hamburger" aria-label="Meny">
@@ -45,7 +49,7 @@
         <div class="hero-circle-sm"></div>
         <div class="container">
             <div class="hero-content">
-                <span class="hero-tag">Ås Videregående Skole · Elevbedrift</span>
+                <span class="hero-tag">Ås Videregående Skole</span>
                 <h1>Laget med omtanke.</h1>
                 <p>Vi lager unike, håndlagde produkter med fokus på bærekraft og kreativitet. Hvert produkt er laget av elever ved Ås videregående skole.</p>
                 <div class="hero-buttons">
@@ -165,60 +169,6 @@
             </div>
         </div>
     </div>
-
-    <div class="admin-overlay" id="adminOverlay">
-        <div class="admin-panel">
-            <div class="admin-header">
-                <h2>Admin-panel</h2>
-                <button class="admin-close" id="adminClose">&times;</button>
-            </div>
-            <div class="admin-body">
-                <h3 class="admin-form-title" id="adminFormTitle">Legg til produkt</h3>
-
-                <div class="field">
-                    <label for="adminName">Produktnavn</label>
-                    <input type="text" id="adminName" placeholder="F.eks. Strikket lue">
-                </div>
-                <div class="field">
-                    <label for="adminCategory">Kategori</label>
-                    <select id="adminCategory">
-                        <option value="sesong">Sesong</option>
-                        <option value="aksessoarer">Aksessoarer</option>
-                        <option value="interior">Interiør</option>
-                        <option value="blomster">Blomster</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label for="adminPrice">Pris (kr)</label>
-                    <input type="number" id="adminPrice" placeholder="149" min="0">
-                </div>
-                <div class="field">
-                    <label for="adminStock">Antall på lager</label>
-                    <input type="number" id="adminStock" placeholder="10" min="0">
-                </div>
-                <div class="field">
-                    <label for="adminDesc">Beskrivelse</label>
-                    <textarea id="adminDesc" placeholder="Kort beskrivelse av produktet..."></textarea>
-                </div>
-                <div class="field">
-                    <label>Produktbilde</label>
-                    <div class="image-upload-area" id="imageUploadArea">
-                        <p id="imageUploadText">Klikk eller dra et bilde hit</p>
-                        <input type="file" id="adminImage" accept="image/*">
-                    </div>
-                </div>
-
-                <div class="admin-form-actions">
-                    <button class="btn btn-green btn-sm" id="adminSave">Lagre produkt</button>
-                    <button class="btn btn-outline btn-sm" id="adminCancel">Avbryt</button>
-                </div>
-
-                <h3 class="admin-products-title">Eksisterende produkter</h3>
-                <div id="adminProductList"></div>
-            </div>
-        </div>
-    </div>
-
     <div class="toast" id="toast"></div>
 
     <button class="back-to-top" id="backToTop" aria-label="Tilbake til toppen">
