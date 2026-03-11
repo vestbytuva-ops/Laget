@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAGET – Elevbedrift | Ås Videregående Skole</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <div class="logo-circle">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#517033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 8c0-5-5-7-5-7s-5 2-5 7c0 4 3 7 5 9 2-2 5-5 5-9z"/>
+                        <line x1="12" y1="22" x2="12" y2="12"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="logo-text">LAGET</span>
+                    <span class="logo-sub">— Siden 2025 —</span>
+                </div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#produkter">Sesong</a></li>
+                <li><a href="#produkter">Aksessoarer</a></li>
+                <li><a href="#produkter">Interiør</a></li>
+                <li><a href="#produkter">Blomster</a></li>
+                <li><a href="#om-oss">Om oss</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Meny">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-circle"></div>
+        <div class="hero-circle-sm"></div>
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-tag">Ås Videregående Skole · Elevbedrift</span>
+                <h1>Laget med omtanke.</h1>
+                <p>Vi lager unike, håndlagde produkter med fokus på bærekraft og kreativitet. Hvert produkt er laget av elever ved Ås videregående skole.</p>
+                <div class="hero-buttons">
+                    <a href="#produkter" class="btn btn-green">Se produkter</a>
+                    <a href="#om-oss" class="btn btn-outline">Om oss</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRODUKTER ===== -->
+    <section class="products-section" id="produkter">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-tag">Våre produkter</span>
+                <h2>Håndlaget med kvalitet</h2>
+                <p>Utforsk vår samling av bærekraftige og unike produkter</p>
+            </div>
+            <div class="filter-tabs" id="filterTabs">
+                <button class="filter-tab active" data-filter="alle">Alle</button>
+                <button class="filter-tab" data-filter="sesong">Sesong</button>
+                <button class="filter-tab" data-filter="aksessoarer">Aksessoarer</button>
+                <button class="filter-tab" data-filter="interior">Interiør</button>
+                <button class="filter-tab" data-filter="blomster">Blomster</button>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- ===== OM OSS ===== -->
+    <section class="about-section" id="om-oss">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text fade-up">
+                    <span class="section-tag">Om oss</span>
+                    <h2>Hvem er LAGET?</h2>
+                    <p>LAGET er en elevbedrift ved Ås videregående skole, startet i 2025. Vi brenner for å skape vakre, funksjonelle produkter med bærekraft i fokus.</p>
+                    <p>Gjennom gjenbruk av materialer og kreative prosesser lærer vi om entreprenørskap, samarbeid og det å bygge noe fra bunnen av. Hvert produkt vi lager forteller en historie om skaperglede og miljøbevissthet.</p>
+                    <p>Vår visjon er å vise at bærekraft og design går hånd i hånd — og at unge mennesker kan gjøre en forskjell.</p>
+                </div>
+                <div class="about-cards fade-up">
+                    <div class="about-card">
+                        <div class="about-card-icon">♻️</div>
+                        <h4>Gjenbruk</h4>
+                        <p>Vi gir materialer nytt liv og reduserer avfall gjennom kreativ gjenbruk.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-card-icon">🌱</div>
+                        <h4>Bærekraft</h4>
+                        <p>Miljøbevisste valg i alt vi gjør, fra material til ferdig produkt.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-card-icon">🎨</div>
+                        <h4>Skaperglede</h4>
+                        <p>Kreativitet og håndverk er kjernen i alt vi skaper sammen.</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-card-icon">📚</div>
+                        <h4>Læring</h4>
+                        <p>Vi lærer om entreprenørskap, økonomi og samarbeid i praksis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" id="kontakt">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="logo-text">LAGET</span>
+                    <span class="logo-sub">— Siden 2025 —</span>
+                    <p>En elevbedrift ved Ås videregående skole. Vi lager håndlagde, bærekraftige produkter med omtanke og kreativitet.</p>
+                </div>
+                <div>
+                    <h4>Snarveier</h4>
+                    <ul>
+                        <li><a href="#produkter">Produkter</a></li>
+                        <li><a href="#om-oss">Om oss</a></li>
+                        <li><a href="#kontakt">Kontakt</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Kontakt oss</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            Gamle Hogstvetvei 9, 1435 Ås
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            +47 XXX XX XXX
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            kontakt@laget.no
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 LAGET – Elevbedrift ved Ås videregående skole. Alle rettigheter reservert.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== PRODUKT-MODAL ===== -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-img" id="modalImg">
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <span class="product-category" id="modalCategory"></span>
+                <h2 id="modalName"></h2>
+                <div class="modal-price" id="modalPrice"></div>
+                <div class="modal-stock" id="modalStock"></div>
+                <p class="modal-desc" id="modalDesc"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ADMIN PANEL ===== -->
+    <div class="admin-overlay" id="adminOverlay">
+        <div class="admin-panel">
+            <div class="admin-header">
+                <h2>Admin-panel</h2>
+                <button class="admin-close" id="adminClose">&times;</button>
+            </div>
+            <div class="admin-body">
+                <h3 class="admin-form-title" id="adminFormTitle">Legg til produkt</h3>
+
+                <div class="field">
+                    <label for="adminName">Produktnavn</label>
+                    <input type="text" id="adminName" placeholder="F.eks. Strikket lue">
+                </div>
+                <div class="field">
+                    <label for="adminCategory">Kategori</label>
+                    <select id="adminCategory">
+                        <option value="sesong">Sesong</option>
+                        <option value="aksessoarer">Aksessoarer</option>
+                        <option value="interior">Interiør</option>
+                        <option value="blomster">Blomster</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="adminPrice">Pris (kr)</label>
+                    <input type="number" id="adminPrice" placeholder="149" min="0">
+                </div>
+                <div class="field">
+                    <label for="adminStock">Antall på lager</label>
+                    <input type="number" id="adminStock" placeholder="10" min="0">
+                </div>
+                <div class="field">
+                    <label for="adminDesc">Beskrivelse</label>
+                    <textarea id="adminDesc" placeholder="Kort beskrivelse av produktet..."></textarea>
+                </div>
+                <div class="field">
+                    <label>Produktbilde</label>
+                    <div class="image-upload-area" id="imageUploadArea">
+                        <p id="imageUploadText">Klikk eller dra et bilde hit</p>
+                        <input type="file" id="adminImage" accept="image/*">
+                    </div>
+                </div>
+
+                <div class="admin-form-actions">
+                    <button class="btn btn-green btn-sm" id="adminSave">Lagre produkt</button>
+                    <button class="btn btn-outline btn-sm" id="adminCancel">Avbryt</button>
+                </div>
+
+                <h3 class="admin-products-title">Eksisterende produkter</h3>
+                <div id="adminProductList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ===== TILBAKE TIL TOPPEN ===== -->
+    <button class="back-to-top" id="backToTop" aria-label="Tilbake til toppen">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+<script src="./js/script.js"></script>
+</body>
+</html>
