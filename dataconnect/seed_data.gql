@@ -1,0 +1,57 @@
+mutation SeedData @auth(level: PUBLIC, insecureReason: "This is seed data for development and testing purposes.") @transaction {
+  category1: category_insert(data: {
+    name: "Electronics",
+    description: "Gadgets and electronic devices",
+    createdAt: "2024-01-01T00:00:00Z"
+  }) { id }
+  category2: category_insert(data: {
+    name: "Books",
+    description: "Fiction and non-fiction books",
+    createdAt: "2024-01-02T00:00:00Z"
+  }) { id }
+  product1: product_insert(data: {
+    name: "Smartphone",
+    description: "Latest model smartphone",
+    price: 999.99,
+    stockQuantity: 100,
+    createdAt: "2024-01-03T00:00:00Z",
+    updatedAt: "2024-01-03T00:00:00Z",
+    imageUrl: "https://example.com/smartphone.jpg",
+    categoryId_expr: "mutation.category1.id"
+  }) { id }
+  product2: product_insert(data: {
+    name: "Wireless Headphones",
+    description: "Noise-cancelling headphones",
+    price: 199.99,
+    stockQuantity: 250,
+    createdAt: "2024-01-04T00:00:00Z",
+    updatedAt: "2024-01-04T00:00:00Z",
+    imageUrl: "https://example.com/headphones.jpg",
+    categoryId_expr: "mutation.category1.id"
+  }) { id }
+  product3: product_insert(data: {
+    name: "The Great Gatsby",
+    description: "Classic novel by F. Scott Fitzgerald",
+    price: 12.50,
+    stockQuantity: 500,
+    createdAt: "2024-01-05T00:00:00Z",
+    updatedAt: "2024-01-05T00:00:00Z",
+    imageUrl: "https://example.com/greatgatsby.jpg",
+    categoryId_expr: "mutation.category2.id"
+  }) { id }
+  productCategory1: productCategory_insert(data: {
+    productId_expr: "mutation.product1.id",
+    categoryId_expr: "mutation.category1.id",
+    createdAt: "2024-01-06T00:00:00Z"
+  }) { productId categoryId }
+  productCategory2: productCategory_insert(data: {
+    productId_expr: "mutation.product2.id",
+    categoryId_expr: "mutation.category1.id",
+    createdAt: "2024-01-07T00:00:00Z"
+  }) { productId categoryId }
+  productCategory3: productCategory_insert(data: {
+    productId_expr: "mutation.product3.id",
+    categoryId_expr: "mutation.category2.id",
+    createdAt: "2024-01-08T00:00:00Z"
+  }) { productId categoryId }
+}

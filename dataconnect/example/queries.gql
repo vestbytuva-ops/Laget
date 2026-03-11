@@ -1,0 +1,46 @@
+query ListAllProducts @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public as it only lists general product information.") {
+  products {
+    id
+    name
+    price
+    description
+    imageUrl
+    category {
+      id
+      name
+    }
+  }
+}
+
+query GetCategoryById($id: UUID!) @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public as it retrieves a single category by its ID.") {
+  category(id: $id) {
+    id
+    name
+    description
+    createdAt
+  }
+}
+
+mutation CreateProduct($name: String!, $price: Float!, $stockQuantity: Int!, $description: String, $categoryId: UUID, $imageUrl: String) @auth(level: USER, insecureReason: "This operation allows any logged-in user to create a product, which is intended for this application's functionality.") {
+  product_insert(data: {
+    name: $name,
+    price: $price,
+    stockQuantity: $stockQuantity,
+    description: $description,
+    categoryId: $categoryId,
+    imageUrl: $imageUrl,
+    createdAt_expr: "request.time",
+    updatedAt_expr: "request.time"
+  }) {
+    id
+  }
+}
+
+mutation UpdateProductStock($id: UUID!, $stockQuantity: Int!) @auth(level: USER, insecureReason: "This operation allows any logged-in user to update product stock, which is intended for this application's functionality.") {
+  product_update(key: {id: $id}, data: {
+    stockQuantity: $stockQuantity,
+    updatedAt_expr: "request.time"
+  }) {
+    id
+  }
+}

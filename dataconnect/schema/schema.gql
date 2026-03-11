@@ -1,0 +1,30 @@
+type AdminUser @table {
+  username: String!
+  passwordHash: String!
+  createdAt: Timestamp!
+  email: String
+  lastLoginAt: Timestamp
+}
+
+type Product @table {
+  name: String!
+  price: Float!
+  stockQuantity: Int!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  description: String
+  category: Category
+  imageUrl: String
+}
+
+type Category @table {
+  name: String!
+  createdAt: Timestamp!
+  description: String
+}
+
+type ProductCategory @table(key: ["product", "category"]) {
+  product: Product!
+  category: Category!
+  createdAt: Timestamp!
+}
