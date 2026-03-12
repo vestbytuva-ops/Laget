@@ -498,3 +498,25 @@ ul { list-style: none; }
     .slider-next { right: 12px; }
     .slider-slide-caption { padding: 18px 20px; font-size: 0.88rem; }
 }
+
+/* Stil for knappen i modalen */
+.btn-green {
+    background-color: #517033; /* Din grønnfarge */
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 600;
+    transition: background 0.3s ease;
+}
+
+.btn-green:hover {
+    background-color: #3d5526;
+}
+
+.btn-green:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}

@@ -5,6 +5,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/fireba
 import {
     getFirestore,
     collection,
+    doc,
+    updateDoc,
+    increment,
     onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
@@ -88,14 +91,51 @@ function loadProducts(filter = "alle") {
 }
 
 // ===========================================================
-// PRODUKT-MODAL
+// PRODUKT-MODAL & KJØP
 // ===========================================================
+async function handlePurchase(product) {
+    if (product.stock <= 0) {
+        alert("Beklager, varen er utsolgt!");
+        return;
+    }
+
+    const kundensEpost = prompt(`Du ønsker å kjøpe ${product.name}.\nVennligst skriv inn din e-postadresse for å bekrefte kjøpet:`);
+    if (!kundensEpost) return;
+
+    try {
+        // 1. Minke lagerbeholdning i Firestore (-1)
+        const productRef = doc(db, "products", product.id);
+        await updateDoc(productRef, {
+            stock: increment(-1)
+        });
+
+        // 2. Send e-post via EmailJS (Husk å sette opp EmailJS i HTML-en din!)
+        const templateParams = {
+            to_email: kundensEpost,
+            product_name: product.name,
+            price: product.price
+        };
+
+        // Bytt ut SERVICE_ID og TEMPLATE_ID med dine egne fra EmailJS
+        await emailjs.send("service_q00gteb", "template_f8yehsg", templateParams);
+
+        alert("Takk! Kjøpet er registrert og bekreftelse er sendt til " + kundensEpost);
+        closeModal();
+
+    } catch (error) {
+        console.error("Feil ved kjøp:", error);
+        alert("Noe gikk galt med registreringen. Prøv igjen senere.");
+    }
+}
+
 function openModal(id) {
     const p = products.find(x => x.id === id);
     if (!p) return;
 
     const stock = getStockStatus(p.stock);
     const modalImg = document.getElementById("modalImg");
+    
+    // Tøm bildebeholderen før vi legger inn nytt
     const existing = modalImg.querySelector("img");
     if (existing) existing.remove();
 
@@ -113,6 +153,21 @@ function openModal(id) {
     document.getElementById("modalStock").innerHTML =
         `<span class="modal-stock-dot ${stock.dot}"></span> ${stock.label}`;
 
+    // --- KJØP-KNAPP LOGIKK ---
+    let buyBtn = document.getElementById("modalBuyBtn");
+    if (!buyBtn) {
+        buyBtn = document.createElement("button");
+        buyBtn.id = "modalBuyBtn";
+        buyBtn.className = "btn btn-green";
+        buyBtn.style.marginTop = "20px";
+        buyBtn.style.width = "100%";
+        document.querySelector(".modal-body").appendChild(buyBtn);
+    }
+    
+    buyBtn.innerText = p.stock > 0 ? "Bestill produkt" : "Utsolgt";
+    buyBtn.disabled = p.stock <= 0;
+    buyBtn.onclick = () => handlePurchase(p);
+
     document.getElementById("modalOverlay").classList.add("open");
     document.body.style.overflow = "hidden";
 }
@@ -128,7 +183,7 @@ document.getElementById("modalOverlay").addEventListener("click", e => {
 });
 
 // ===========================================================
-// FILTER-TABS
+// FILTER-TABS, NAVBAR & ANIMASJON
 // ===========================================================
 document.querySelectorAll(".filter-tab").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -138,9 +193,6 @@ document.querySelectorAll(".filter-tab").forEach(btn => {
     });
 });
 
-// ===========================================================
-// NAVBAR – SCROLL & HAMBURGER
-// ===========================================================
 const navbar = document.getElementById("navbar");
 const hamburger = document.getElementById("hamburger");
 const navLinks = document.getElementById("navLinks");
@@ -164,16 +216,10 @@ navLinks.querySelectorAll("a").forEach(link => {
     });
 });
 
-// ===========================================================
-// TILBAKE TIL TOPPEN
-// ===========================================================
 document.getElementById("backToTop").addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-// ===========================================================
-// FADE-UP ANIMASJON
-// ===========================================================
 const fadeObserver = new IntersectionObserver((entries) => {
     entries.forEach(e => {
         if (e.isIntersecting) {
@@ -197,7 +243,6 @@ const sliderDots  = document.getElementById("sliderDots");
 const galleryEmpty = document.getElementById("galleryEmpty");
 const sliderWrapper = document.getElementById("sliderWrapper");
 
-// Hent galleri-bilder fra Firestore
 onSnapshot(collection(db, "gallery"), (snapshot) => {
     galleryImages = snapshot.docs
         .map(d => ({ id: d.id, ...d.data() }))
@@ -206,16 +251,16 @@ onSnapshot(collection(db, "gallery"), (snapshot) => {
 });
 
 function renderSlider() {
+    if (!sliderWrapper) return;
     if (galleryImages.length === 0) {
         sliderWrapper.style.display = "none";
-        galleryEmpty.style.display = "block";
+        if (galleryEmpty) galleryEmpty.style.display = "block";
         return;
     }
 
     sliderWrapper.style.display = "block";
-    galleryEmpty.style.display = "none";
+    if (galleryEmpty) galleryEmpty.style.display = "none";
 
-    // Bygg slides
     sliderTrack.innerHTML = galleryImages.map((img, i) => `
         <div class="slider-slide ${i === currentSlide ? "active" : ""}" data-index="${i}">
             <img src="${img.imageUrl}" alt="${img.caption || "Galleri"}">
@@ -223,7 +268,6 @@ function renderSlider() {
         </div>
     `).join("");
 
-    // Bygg dots
     sliderDots.innerHTML = galleryImages.map((_, i) => `
         <button class="slider-dot ${i === currentSlide ? "active" : ""}" data-index="${i}"></button>
     `).join("");
@@ -237,7 +281,6 @@ function renderSlider() {
 }
 
 function goToSlide(index) {
-    // Fjern active fra gammel slide
     const slides = sliderTrack.querySelectorAll(".slider-slide");
     const dots   = sliderDots.querySelectorAll(".slider-dot");
     if (slides[currentSlide]) slides[currentSlide].classList.remove("active");
@@ -253,7 +296,7 @@ function goToSlide(index) {
 }
 
 function updateSliderPosition() {
-    sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+    if (sliderTrack) sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
 }
 
 function startAutoplay() {
@@ -262,20 +305,11 @@ function startAutoplay() {
 }
 
 function resetAutoplay() {
-    clearInterval(autoplayTimer);
-    autoplayTimer = setInterval(() => goToSlide(currentSlide + 1), 4500);
+    startAutoplay();
 }
 
-document.getElementById("sliderPrev").addEventListener("click", () => goToSlide(currentSlide - 1));
-document.getElementById("sliderNext").addEventListener("click", () => goToSlide(currentSlide + 1));
-
-// Swipe-støtte på mobil
-let touchStartX = 0;
-sliderWrapper.addEventListener("touchstart", e => { touchStartX = e.touches[0].clientX; }, { passive: true });
-sliderWrapper.addEventListener("touchend", e => {
-    const diff = touchStartX - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 50) goToSlide(currentSlide + (diff > 0 ? 1 : -1));
-});
+document.getElementById("sliderPrev")?.addEventListener("click", () => goToSlide(currentSlide - 1));
+document.getElementById("sliderNext")?.addEventListener("click", () => goToSlide(currentSlide + 1));
 
 // ===========================================================
 // INIT
