@@ -6,7 +6,9 @@ import {
     getFirestore,
     collection,
     doc,
+    addDoc,
     updateDoc,
+    deleteDoc,
     increment,
     onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
@@ -90,41 +92,89 @@ function loadProducts(filter = "alle") {
     });
 }
 
+async function addProduct(name, price, category, stock, description, imageUrl) {
+    try {
+        await addDoc(collection(db, "products"), {
+            name: name,
+            price: Number(price),
+            category: category,
+            stock: Number(stock),
+            description: description,
+            imageUrl: imageUrl
+        });
+        alert("Produktet ble lagt til!");
+    } catch (e) {
+        console.error("Feil ved legg til:", e);
+    }
+}
+
+async function deleteProduct(productId) {
+    if (confirm("Er du sikker på at du vil slette dette produktet?")) {
+        try {
+            await deleteDoc(doc(db, "products", productId));
+        } catch (e) {
+            console.error("Feil ved sletting:", e);
+        }
+    }
+}
 // ===========================================================
 // PRODUKT-MODAL & KJØP
 // ===========================================================
 async function handlePurchase(product) {
-    if (product.stock <= 0) {
-        alert("Beklager, varen er utsolgt!");
+    const emailInput = document.getElementById("customerEmail");
+    const statusText = document.getElementById("purchaseStatus");
+    const buyBtn = document.getElementById("modalBuyBtn");
+    const kundensEpost = emailInput ? emailInput.value.trim() : "";
+
+    // 1. Sjekk om e-posten er gyldig
+    if (!kundensEpost || !kundensEpost.includes("@")) {
+        statusText.innerText = "Vennligst skriv inn en gyldig e-post.";
+        statusText.style.color = "#e63946"; // En fin rød-farge
+        statusText.style.display = "block";
         return;
     }
 
-    const kundensEpost = prompt(`Du ønsker å kjøpe ${product.name}.\nVennligst skriv inn din e-postadresse for å bekrefte kjøpet:`);
-    if (!kundensEpost) return;
+    // Vis at vi jobber
+    buyBtn.disabled = true;
+    buyBtn.innerText = "Behandler...";
+    statusText.style.display = "none";
 
     try {
-        // 1. Minke lagerbeholdning i Firestore (-1)
+        // 2. Minke lagerbeholdning i Firestore (-1)
         const productRef = doc(db, "products", product.id);
         await updateDoc(productRef, {
             stock: increment(-1)
         });
 
-        // 2. Send e-post via EmailJS (Husk å sette opp EmailJS i HTML-en din!)
+        // 3. Send e-post via EmailJS
         const templateParams = {
             to_email: kundensEpost,
             product_name: product.name,
             price: product.price
         };
 
-        // Bytt ut SERVICE_ID og TEMPLATE_ID med dine egne fra EmailJS
         await emailjs.send("service_q00gteb", "template_f8yehsg", templateParams);
 
-        alert("Takk! Kjøpet er registrert og bekreftelse er sendt til " + kundensEpost);
-        closeModal();
+        // 4. Suksess-melding i modalen
+        statusText.innerText = "Takk! Bestillingen er sendt til din e-post.";
+        statusText.style.color = "#517033"; // Din grønn-farge
+        statusText.style.display = "block";
+        emailInput.value = ""; 
+
+        // Lukk modalen automatisk etter 2.5 sekunder
+        setTimeout(() => {
+            closeModal();
+            buyBtn.disabled = false;
+            buyBtn.innerText = "Bestill produkt";
+        }, 2500);
 
     } catch (error) {
         console.error("Feil ved kjøp:", error);
-        alert("Noe gikk galt med registreringen. Prøv igjen senere.");
+        statusText.innerText = "Noe gikk galt. Prøv igjen senere.";
+        statusText.style.color = "red";
+        statusText.style.display = "block";
+        buyBtn.disabled = false;
+        buyBtn.innerText = "Bestill produkt";
     }
 }
 
