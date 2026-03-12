@@ -153,7 +153,7 @@ async function handlePurchase(product) {
             price: product.price
         };
 
-        await emailjs.send("service_q00gteb", "template_f8yehsg", templateParams);
+        await emailjs.send("service_3qvrd99", "template_f8yehsg", templateParams);
 
         // 4. Suksess-melding i modalen
         statusText.innerText = "Takk! Bestillingen er sendt til din e-post.";
