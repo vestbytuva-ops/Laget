@@ -124,57 +124,58 @@ async function handlePurchase(product) {
     const emailInput = document.getElementById("customerEmail");
     const statusText = document.getElementById("purchaseStatus");
     const buyBtn = document.getElementById("modalBuyBtn");
+    
     const kundensEpost = emailInput ? emailInput.value.trim() : "";
 
-    // 1. Sjekk om e-posten er gyldig
+    // Sjekk for gyldig e-post
     if (!kundensEpost || !kundensEpost.includes("@")) {
-        statusText.innerText = "Vennligst skriv inn en gyldig e-post.";
-        statusText.style.color = "#e63946"; // En fin rød-farge
+        statusText.innerText = "Skriv inn en gyldig e-post.";
+        statusText.style.color = "#e63946";
         statusText.style.display = "block";
         return;
     }
 
-    // Vis at vi jobber
+    // Start animasjon på knapp
     buyBtn.disabled = true;
     buyBtn.innerText = "Behandler...";
     statusText.style.display = "none";
 
     try {
-        // 2. Minke lagerbeholdning i Firestore (-1)
+        // 1. Firestore: Oppdater lager
         const productRef = doc(db, "products", product.id);
         await updateDoc(productRef, {
             stock: increment(-1)
         });
 
-        // 3. Send e-post via EmailJS
+        // 2. EmailJS: Send bekreftelse
         const templateParams = {
             to_email: kundensEpost,
             product_name: product.name,
             price: product.price
         };
 
-        await emailjs.send("service_3qvrd99", "template_f8yehsg", templateParams);
+        // VIKTIG: Pass på at SERVICE_ID og TEMPLATE_ID er 100% riktige her
+        await emailjs.send("service_q00gteb", "template_f8yehsg", templateParams);
 
-        // 4. Suksess-melding i modalen
-        statusText.innerText = "Takk! Bestillingen er sendt til din e-post.";
-        statusText.style.color = "#517033"; // Din grønn-farge
+        // 3. Suksess!
+        statusText.innerText = "Takk! Bestillingen er bekreftet på e-post.";
+        statusText.style.color = "#517033";
         statusText.style.display = "block";
-        emailInput.value = ""; 
+        emailInput.value = "";
 
-        // Lukk modalen automatisk etter 2.5 sekunder
         setTimeout(() => {
             closeModal();
             buyBtn.disabled = false;
             buyBtn.innerText = "Bestill produkt";
-        }, 2500);
+        }, 3000);
 
     } catch (error) {
-        console.error("Feil ved kjøp:", error);
-        statusText.innerText = "Noe gikk galt. Prøv igjen senere.";
-        statusText.style.color = "red";
+        console.error("Feil ved kjøpsprosess:", error);
+        statusText.innerText = "Noe gikk galt med e-posten, men varen er reservert.";
+        statusText.style.color = "#e63946";
         statusText.style.display = "block";
         buyBtn.disabled = false;
-        buyBtn.innerText = "Bestill produkt";
+        buyBtn.innerText = "Prøv igjen";
     }
 }
 
