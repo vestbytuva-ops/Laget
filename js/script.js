@@ -35,7 +35,7 @@ const categoryLabels = {
 };
 
 // ===========================================================
-// FIRESTORE – HENT OG LYTT
+// FIRESTORE – PRODUKTER
 // ===========================================================
 function loadProductsFromFirestore() {
     onSnapshot(collection(db, "products"), (snapshot) => {
@@ -153,12 +153,14 @@ window.addEventListener("scroll", () => {
 hamburger.addEventListener("click", () => {
     hamburger.classList.toggle("open");
     navLinks.classList.toggle("open");
+    document.body.style.overflow = navLinks.classList.contains("open") ? "hidden" : "";
 });
 
 navLinks.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
         hamburger.classList.remove("open");
         navLinks.classList.remove("open");
+        document.body.style.overflow = "";
     });
 });
 
@@ -182,6 +184,98 @@ const fadeObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.1 });
 
 document.querySelectorAll(".fade-up").forEach(el => fadeObserver.observe(el));
+
+// ===========================================================
+// GALLERI / SLIDER
+// ===========================================================
+let galleryImages = [];
+let currentSlide = 0;
+let autoplayTimer = null;
+
+const sliderTrack = document.getElementById("sliderTrack");
+const sliderDots  = document.getElementById("sliderDots");
+const galleryEmpty = document.getElementById("galleryEmpty");
+const sliderWrapper = document.getElementById("sliderWrapper");
+
+// Hent galleri-bilder fra Firestore
+onSnapshot(collection(db, "gallery"), (snapshot) => {
+    galleryImages = snapshot.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (a.order || 0) - (b.order || 0));
+    renderSlider();
+});
+
+function renderSlider() {
+    if (galleryImages.length === 0) {
+        sliderWrapper.style.display = "none";
+        galleryEmpty.style.display = "block";
+        return;
+    }
+
+    sliderWrapper.style.display = "block";
+    galleryEmpty.style.display = "none";
+
+    // Bygg slides
+    sliderTrack.innerHTML = galleryImages.map((img, i) => `
+        <div class="slider-slide ${i === currentSlide ? "active" : ""}" data-index="${i}">
+            <img src="${img.imageUrl}" alt="${img.caption || "Galleri"}">
+            ${img.caption ? `<div class="slider-slide-caption">${img.caption}</div>` : ""}
+        </div>
+    `).join("");
+
+    // Bygg dots
+    sliderDots.innerHTML = galleryImages.map((_, i) => `
+        <button class="slider-dot ${i === currentSlide ? "active" : ""}" data-index="${i}"></button>
+    `).join("");
+
+    sliderDots.querySelectorAll(".slider-dot").forEach(dot => {
+        dot.addEventListener("click", () => goToSlide(parseInt(dot.dataset.index)));
+    });
+
+    updateSliderPosition();
+    startAutoplay();
+}
+
+function goToSlide(index) {
+    // Fjern active fra gammel slide
+    const slides = sliderTrack.querySelectorAll(".slider-slide");
+    const dots   = sliderDots.querySelectorAll(".slider-dot");
+    if (slides[currentSlide]) slides[currentSlide].classList.remove("active");
+    if (dots[currentSlide])   dots[currentSlide].classList.remove("active");
+
+    currentSlide = (index + galleryImages.length) % galleryImages.length;
+
+    if (slides[currentSlide]) slides[currentSlide].classList.add("active");
+    if (dots[currentSlide])   dots[currentSlide].classList.add("active");
+
+    updateSliderPosition();
+    resetAutoplay();
+}
+
+function updateSliderPosition() {
+    sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+}
+
+function startAutoplay() {
+    clearInterval(autoplayTimer);
+    autoplayTimer = setInterval(() => goToSlide(currentSlide + 1), 4500);
+}
+
+function resetAutoplay() {
+    clearInterval(autoplayTimer);
+    autoplayTimer = setInterval(() => goToSlide(currentSlide + 1), 4500);
+}
+
+document.getElementById("sliderPrev").addEventListener("click", () => goToSlide(currentSlide - 1));
+document.getElementById("sliderNext").addEventListener("click", () => goToSlide(currentSlide + 1));
+
+// Swipe-støtte på mobil
+let touchStartX = 0;
+sliderWrapper.addEventListener("touchstart", e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+sliderWrapper.addEventListener("touchend", e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) goToSlide(currentSlide + (diff > 0 ? 1 : -1));
+});
 
 // ===========================================================
 // INIT
