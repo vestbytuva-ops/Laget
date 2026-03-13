@@ -155,7 +155,7 @@ async function handlePurchase(product) {
         };
 
         // VIKTIG: Pass på at SERVICE_ID og TEMPLATE_ID er 100% riktige her
-        await emailjs.send("service_33n3wyh", "template_lgsko1u", templateParams);
+        await window.emailjs.send("service_q00gteb", "template_bnzv2ok", templateParams);
 
         // 3. Suksess!
         statusText.innerText = "Takk! Bestillingen er bekreftet på e-post.";
