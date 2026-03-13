@@ -130,7 +130,7 @@ async function handlePurchase(product) {
         });
 
         // 3. Suksess
-        statusText.innerText = "Takk! Bestillingen er bekreftet på e-post. 🎉";
+        statusText.innerText = "Takk! Bestillingen er bekreftet på e-post.";
         statusText.style.color = "#517033";
         statusText.style.display = "block";
         emailInput.value = "";
