@@ -121,7 +121,7 @@ async function handlePurchase(product) {
 
         // 2. Send e-post via EmailJS
         // window.emailjs løser problemet med type="module" og global scope
-        await window.emailjs.send("service_q00gteb", "template_lgsko1u", {
+        await window.emailjs.send("service_q00gteb", "template_bnzv2ok", {
             to_email:     kundensEpost,
             product_name: product.name,
             price:        product.price + " kr",
