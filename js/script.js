@@ -92,42 +92,16 @@ function loadProducts(filter = "alle") {
     });
 }
 
-async function addProduct(name, price, category, stock, description, imageUrl) {
-    try {
-        await addDoc(collection(db, "products"), {
-            name: name,
-            price: Number(price),
-            category: category,
-            stock: Number(stock),
-            description: description,
-            imageUrl: imageUrl
-        });
-        alert("Produktet ble lagt til!");
-    } catch (e) {
-        console.error("Feil ved legg til:", e);
-    }
-}
-
-async function deleteProduct(productId) {
-    if (confirm("Er du sikker på at du vil slette dette produktet?")) {
-        try {
-            await deleteDoc(doc(db, "products", productId));
-        } catch (e) {
-            console.error("Feil ved sletting:", e);
-        }
-    }
-}
 // ===========================================================
-// PRODUKT-MODAL & KJØP
+// KJØP / EMAILJS
 // ===========================================================
 async function handlePurchase(product) {
     const emailInput = document.getElementById("customerEmail");
     const statusText = document.getElementById("purchaseStatus");
     const buyBtn = document.getElementById("modalBuyBtn");
-    
+
     const kundensEpost = emailInput ? emailInput.value.trim() : "";
 
-    // Sjekk for gyldig e-post
     if (!kundensEpost || !kundensEpost.includes("@")) {
         statusText.innerText = "Skriv inn en gyldig e-post.";
         statusText.style.color = "#e63946";
@@ -135,30 +109,28 @@ async function handlePurchase(product) {
         return;
     }
 
-    // Start animasjon på knapp
     buyBtn.disabled = true;
     buyBtn.innerText = "Behandler...";
     statusText.style.display = "none";
 
     try {
-        // 1. Firestore: Oppdater lager
-        const productRef = doc(db, "products", product.id);
-        await updateDoc(productRef, {
+        // 1. Oppdater lager i Firestore
+        await updateDoc(doc(db, "products", product.id), {
             stock: increment(-1)
         });
 
-        // 2. EmailJS: Send bekreftelse
-        const templateParams = {
-            to_email: kundensEpost,
+        // 2. Send e-post via EmailJS
+        // window.emailjs løser problemet med type="module" og global scope
+        await window.emailjs.send("service_33n3wyh", "template_lgsko1u", {
+            to_email:     kundensEpost,
             product_name: product.name,
-            price: product.price
-        };
+            price:        product.price + " kr",
+            image_url:    product.imageUrl || "",
+            order_id:     Date.now().toString().slice(-6) // enkel ordre-ID, f.eks. "391847"
+        });
 
-        // VIKTIG: Pass på at SERVICE_ID og TEMPLATE_ID er 100% riktige her
-        await window.emailjs.send("service_q00gteb", "template_bnzv2ok", templateParams);
-
-        // 3. Suksess!
-        statusText.innerText = "Takk! Bestillingen er bekreftet på e-post.";
+        // 3. Suksess
+        statusText.innerText = "Takk! Bestillingen er bekreftet på e-post. 🎉";
         statusText.style.color = "#517033";
         statusText.style.display = "block";
         emailInput.value = "";
@@ -167,11 +139,12 @@ async function handlePurchase(product) {
             closeModal();
             buyBtn.disabled = false;
             buyBtn.innerText = "Bestill produkt";
+            statusText.style.display = "none";
         }, 3000);
 
     } catch (error) {
         console.error("Feil ved kjøpsprosess:", error);
-        statusText.innerText = "Noe gikk galt med e-posten, men varen er reservert.";
+        statusText.innerText = "Noe gikk galt. Varen er reservert, men e-post feilet.";
         statusText.style.color = "#e63946";
         statusText.style.display = "block";
         buyBtn.disabled = false;
@@ -179,14 +152,16 @@ async function handlePurchase(product) {
     }
 }
 
+// ===========================================================
+// PRODUKT-MODAL
+// ===========================================================
 function openModal(id) {
     const p = products.find(x => x.id === id);
     if (!p) return;
 
     const stock = getStockStatus(p.stock);
     const modalImg = document.getElementById("modalImg");
-    
-    // Tøm bildebeholderen før vi legger inn nytt
+
     const existing = modalImg.querySelector("img");
     if (existing) existing.remove();
 
@@ -204,17 +179,14 @@ function openModal(id) {
     document.getElementById("modalStock").innerHTML =
         `<span class="modal-stock-dot ${stock.dot}"></span> ${stock.label}`;
 
-    // --- KJØP-KNAPP LOGIKK ---
-    let buyBtn = document.getElementById("modalBuyBtn");
-    if (!buyBtn) {
-        buyBtn = document.createElement("button");
-        buyBtn.id = "modalBuyBtn";
-        buyBtn.className = "btn btn-green";
-        buyBtn.style.marginTop = "20px";
-        buyBtn.style.width = "100%";
-        document.querySelector(".modal-body").appendChild(buyBtn);
-    }
-    
+    // Nullstill kjøpsfeltet
+    const emailInput = document.getElementById("customerEmail");
+    const statusText = document.getElementById("purchaseStatus");
+    if (emailInput) emailInput.value = "";
+    if (statusText) statusText.style.display = "none";
+
+    // Kjøp-knapp
+    const buyBtn = document.getElementById("modalBuyBtn");
     buyBtn.innerText = p.stock > 0 ? "Bestill produkt" : "Utsolgt";
     buyBtn.disabled = p.stock <= 0;
     buyBtn.onclick = () => handlePurchase(p);
@@ -234,7 +206,7 @@ document.getElementById("modalOverlay").addEventListener("click", e => {
 });
 
 // ===========================================================
-// FILTER-TABS, NAVBAR & ANIMASJON
+// FILTER-TABS
 // ===========================================================
 document.querySelectorAll(".filter-tab").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -244,6 +216,9 @@ document.querySelectorAll(".filter-tab").forEach(btn => {
     });
 });
 
+// ===========================================================
+// NAVBAR – SCROLL & HAMBURGER
+// ===========================================================
 const navbar = document.getElementById("navbar");
 const hamburger = document.getElementById("hamburger");
 const navLinks = document.getElementById("navLinks");
@@ -267,10 +242,16 @@ navLinks.querySelectorAll("a").forEach(link => {
     });
 });
 
+// ===========================================================
+// TILBAKE TIL TOPPEN
+// ===========================================================
 document.getElementById("backToTop").addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
+// ===========================================================
+// FADE-UP ANIMASJON
+// ===========================================================
 const fadeObserver = new IntersectionObserver((entries) => {
     entries.forEach(e => {
         if (e.isIntersecting) {
@@ -313,7 +294,7 @@ function renderSlider() {
     if (galleryEmpty) galleryEmpty.style.display = "none";
 
     sliderTrack.innerHTML = galleryImages.map((img, i) => `
-        <div class="slider-slide ${i === currentSlide ? "active" : ""}" data-index="${i}">
+        <div class="slider-slide ${i === currentSlide ? "active" : ""}">
             <img src="${img.imageUrl}" alt="${img.caption || "Galleri"}">
             ${img.caption ? `<div class="slider-slide-caption">${img.caption}</div>` : ""}
         </div>
@@ -343,7 +324,7 @@ function goToSlide(index) {
     if (dots[currentSlide])   dots[currentSlide].classList.add("active");
 
     updateSliderPosition();
-    resetAutoplay();
+    startAutoplay();
 }
 
 function updateSliderPosition() {
@@ -355,12 +336,16 @@ function startAutoplay() {
     autoplayTimer = setInterval(() => goToSlide(currentSlide + 1), 4500);
 }
 
-function resetAutoplay() {
-    startAutoplay();
-}
-
 document.getElementById("sliderPrev")?.addEventListener("click", () => goToSlide(currentSlide - 1));
 document.getElementById("sliderNext")?.addEventListener("click", () => goToSlide(currentSlide + 1));
+
+// Swipe på mobil
+let touchStartX = 0;
+sliderWrapper?.addEventListener("touchstart", e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+sliderWrapper?.addEventListener("touchend", e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) goToSlide(currentSlide + (diff > 0 ? 1 : -1));
+});
 
 // ===========================================================
 // INIT
