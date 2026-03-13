@@ -1,4 +1,3 @@
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
     getFirestore, collection, addDoc, deleteDoc, doc, updateDoc, onSnapshot
@@ -29,6 +28,7 @@ const categoryLabels = {
     interior: "Interiør", blomster: "Blomster"
 };
 
+// ===== AUTH =====
 onAuthStateChanged(auth, user => {
     if (user) {
         document.getElementById("loginPage").style.display = "none";
@@ -48,7 +48,7 @@ document.getElementById("loginBtn").addEventListener("click", async () => {
     const btn      = document.getElementById("loginBtn");
 
     errorEl.classList.remove("show");
-    btn.textContent = "Logger inn";
+    btn.textContent = "Logger inn...";
     btn.disabled = true;
 
     try {
@@ -64,7 +64,6 @@ document.getElementById("loginBtn").addEventListener("click", async () => {
     }
 });
 
-// Logg inn med Enter
 document.getElementById("loginPassword").addEventListener("keydown", e => {
     if (e.key === "Enter") document.getElementById("loginBtn").click();
 });
@@ -73,7 +72,7 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
     await signOut(auth);
 });
 
-// ------- FIRESTORE -------
+// ===== FIRESTORE =====
 function startListening() {
     onSnapshot(collection(db, "products"), snapshot => {
         products = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -98,14 +97,14 @@ async function deleteProduct(id) {
     if (editingId === id) resetForm();
 }
 
-// ------- STATISTIKK -------
+// ===== STATISTIKK =====
 function updateStats() {
     document.getElementById("statTotal").textContent = products.length;
     document.getElementById("statInStock").textContent = products.filter(p => p.stock > 0).length;
     document.getElementById("statOutOfStock").textContent = products.filter(p => p.stock <= 0).length;
 }
 
-// ------- SKJEMA -------
+// ===== SKJEMA =====
 document.getElementById("adminSave").addEventListener("click", async () => {
     const name     = document.getElementById("adminName").value.trim();
     const category = document.getElementById("adminCategory").value;
@@ -118,15 +117,15 @@ document.getElementById("adminSave").addEventListener("click", async () => {
         return;
     }
 
-    const btn = document.getElementById("adminSave");
-    btn.textContent = "Lagrer";
-    btn.disabled = true;
+    const saveBtn = document.getElementById("adminSave");
+    saveBtn.textContent = "Lagrer...";
+    saveBtn.disabled = true;
 
     await saveProduct({ name, category, price, stock, description: desc, imageUrl: adminImageBase64 || "" });
     resetForm();
 
-    btn.textContent = "Lagre produkt";
-    btn.disabled = false;
+    saveBtn.textContent = "Lagre produkt";
+    saveBtn.disabled = false;
 });
 
 document.getElementById("adminCancel").addEventListener("click", resetForm);
@@ -143,13 +142,17 @@ function resetForm() {
     document.getElementById("adminImage").value = "";
     document.getElementById("imageUploadText").style.display = "";
     document.getElementById("formTitle").textContent = "Legg til produkt";
-    document.getElementById("resetFormBtn").style.display = "none";
+
+    const resetBtn = document.getElementById("resetFormBtn");
+    resetBtn.classList.remove("visible");
+    resetBtn.style.display = "none";
+
     const thumb = document.getElementById("imageUploadArea").querySelector(".preview-thumb");
     if (thumb) thumb.remove();
     document.querySelectorAll(".product-list-item").forEach(i => i.classList.remove("editing"));
 }
 
-// ------- BILDE -------
+// ===== BILDE =====
 document.getElementById("adminImage").addEventListener("change", function () {
     const file = this.files[0];
     if (!file) return;
@@ -168,7 +171,7 @@ document.getElementById("adminImage").addEventListener("change", function () {
     reader.readAsDataURL(file);
 });
 
-// produkt verdier
+// ===== PRODUKTLISTE =====
 function getStockStatus(stock) {
     if (stock <= 0) return { label: "Utsolgt", cls: "out-of-stock" };
     if (stock <= 4) return { label: "Få igjen", cls: "low-stock" };
@@ -181,7 +184,9 @@ function renderProductList() {
     if (products.length === 0) {
         list.innerHTML = `<div class="empty-state">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
             </svg>
             Ingen produkter ennå. Legg til ditt første!
         </div>`;
@@ -192,7 +197,11 @@ function renderProductList() {
         const stock = getStockStatus(p.stock);
         const thumb = p.imageUrl
             ? `<img src="${p.imageUrl}" alt="${p.name}">`
-            : `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b0a79b" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
+            : `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b0a79b" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+               </svg>`;
 
         return `<div class="product-list-item" data-id="${p.id}">
             <div class="product-thumb">${thumb}</div>
@@ -228,7 +237,10 @@ function editProduct(id) {
 
     editingId = id;
     document.getElementById("formTitle").textContent = "Rediger produkt";
-    document.getElementById("resetFormBtn").style.display = "inline-flex";
+
+    const resetBtn = document.getElementById("resetFormBtn");
+    resetBtn.style.display = "inline-flex";
+
     document.getElementById("adminName").value = p.name;
     document.getElementById("adminCategory").value = p.category;
     document.getElementById("adminPrice").value = p.price;
@@ -250,14 +262,11 @@ function editProduct(id) {
     }
 
     document.querySelectorAll(".product-list-item").forEach(i => i.classList.remove("editing"));
-    const item = document.querySelector(`.product-list-item[data-id="${id}"]`);
-    if (item) item.classList.add("editing");
-
+    document.querySelector(`.product-list-item[data-id="${id}"]`)?.classList.add("editing");
     document.getElementById("formCard").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-
-// galleri
+// ===== GALLERI =====
 let galleryImageBase64 = "";
 
 document.getElementById("galleryAddBtn").addEventListener("click", () => {
@@ -270,7 +279,7 @@ document.getElementById("galleryCancelBtn").addEventListener("click", () => {
     resetGalleryForm();
 });
 
-document.getElementById("galleryImageInput").addEventListener("change", function() {
+document.getElementById("galleryImageInput").addEventListener("change", function () {
     const file = this.files[0];
     if (!file) return;
     const reader = new FileReader();
@@ -291,9 +300,8 @@ document.getElementById("galleryImageInput").addEventListener("change", function
 document.getElementById("gallerySaveBtn").addEventListener("click", async () => {
     if (!galleryImageBase64) { showToast("Velg et bilde først."); return; }
     const caption = document.getElementById("galleryCaption").value.trim();
-    const order = Date.now();
-    await addDoc(collection(db, "gallery"), { imageUrl: galleryImageBase64, caption, order });
-    showToast("Bilde lagt til i galleriet! ✓");
+    await addDoc(collection(db, "gallery"), { imageUrl: galleryImageBase64, caption, order: Date.now() });
+    showToast("Bilde lagt til i galleriet!");
     document.getElementById("galleryUploadForm").style.display = "none";
     resetGalleryForm();
 });
@@ -317,9 +325,17 @@ onSnapshot(collection(db, "gallery"), snapshot => {
 function renderGalleryList(images) {
     const list = document.getElementById("galleryList");
     if (images.length === 0) {
-        list.innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Ingen galleri-bilder ennå.</div>`;
+        list.innerHTML = `<div class="empty-state">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            Ingen galleri-bilder ennå.
+        </div>`;
         return;
     }
+
     list.innerHTML = images.map(img => `
         <div class="product-list-item" style="cursor:default;">
             <div class="product-thumb"><img src="${img.imageUrl}" alt="${img.caption || ''}"></div>
@@ -340,7 +356,7 @@ function renderGalleryList(images) {
     });
 }
 
-// popup melding
+// ===== TOAST =====
 function showToast(msg) {
     const t = document.getElementById("toast");
     t.textContent = msg;

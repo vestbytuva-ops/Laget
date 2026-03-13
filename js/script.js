@@ -6,7 +6,6 @@ import {
     getFirestore,
     collection,
     doc,
-    addDoc,
     updateDoc,
     deleteDoc,
     increment,
@@ -92,7 +91,9 @@ function loadProducts(filter = "alle") {
     });
 }
 
-
+// ===========================================================
+// KJØP / WEB3FORMS
+// ===========================================================
 async function handlePurchase(product) {
     const emailInput = document.getElementById("customerEmail");
     const statusText = document.getElementById("purchaseStatus");
@@ -108,38 +109,84 @@ async function handlePurchase(product) {
     }
 
     buyBtn.disabled = true;
-    buyBtn.innerText = "Behandler";
+    buyBtn.innerText = "Behandler...";
     statusText.style.display = "none";
 
+    const ordreId = Date.now().toString().slice(-6);
+
     try {
+        // 1. Oppdater lager i Firestore
         await updateDoc(doc(db, "products", product.id), {
             stock: increment(-1)
         });
 
+        // 2. Send e-post via Web3Forms
+        const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                access_key: "DIN_ACCESS_KEY_HER", // 👈 lim inn din Web3Forms Access Key her
+                subject: `Ny bestilling: ${product.name} (#${ordreId})`,
+                from_name: "LAGET Nettside",
+                replyto: kundensEpost,
+                email: kundensEpost,
+                botcheck: "",
+                // Melding til deg (admin)
+                message: `
+Ny bestilling mottatt!
 
-        await window.emailjs.send("service_q00gteb", "template_bnzv2ok", {
-            to_email:     kundensEpost,
-            product_name: product.name,
-            price:        product.price + " kr",
-            image_url:    product.imageUrl || "",
-            order_id:     Date.now().toString().slice(-6) // enkel ordre-ID, f.eks. "391847"
+Produkt:  ${product.name}
+Pris:     ${product.price} kr
+Ordre:    #${ordreId}
+Kunde:    ${kundensEpost}
+                `.trim(),
+                // Auto-reply til kunden
+                "autoreply": true,
+                "autoreply_subject": `Takk for bestillingen din hos LAGET! 🌿`,
+                "autoreply_message": `
+Hei!
+
+Takk for at du bestilte hos LAGET 🌿
+
+Her er en oppsummering av bestillingen din:
+━━━━━━━━━━━━━━━━━━━━━━━━
+Produkt:  ${product.name}
+Pris:     ${product.price} kr
+Ordre:    #${ordreId}
+━━━━━━━━━━━━━━━━━━━━━━━━
+
+Vi tar kontakt med deg snart for å avtale henting eller levering.
+Har du spørsmål? Svar på denne e-posten.
+
+Med vennlig hilsen,
+LAGET – Elevbedrift ved Ås videregående skole
+laget.netlify.app
+                `.trim()
+            })
         });
 
-        statusText.innerText = "Takk! Bestillingen er bekreftet på e-post. Vennligst sjekk spam-mappen eller søppelposten dersom du ikke ser den i innboksen.";
-        statusText.style.color = "#517033";
-        statusText.style.display = "block";
-        emailInput.value = "";
+        const result = await response.json();
 
-        setTimeout(() => {
-            closeModal();
-            buyBtn.disabled = false;
-            buyBtn.innerText = "Bestill produkt";
-            statusText.style.display = "none";
-        }, 3000);
+        if (result.success) {
+            // 3. Suksess
+            statusText.innerText = "Takk! Bestillingsbekreftelse er sendt til din e-post. 🎉";
+            statusText.style.color = "#517033";
+            statusText.style.display = "block";
+            emailInput.value = "";
+
+            setTimeout(() => {
+                closeModal();
+                buyBtn.disabled = false;
+                buyBtn.innerText = "Bestill produkt";
+                statusText.style.display = "none";
+            }, 3000);
+        } else {
+            throw new Error(result.message || "Web3Forms feil");
+        }
 
     } catch (error) {
         console.error("Feil ved kjøpsprosess:", error);
-        statusText.innerText = "Noe gikk galt.";
+        statusText.innerText = "Noe gikk galt. Varen er reservert — ta kontakt med oss direkte.";
         statusText.style.color = "#e63946";
         statusText.style.display = "block";
         buyBtn.disabled = false;
@@ -147,9 +194,9 @@ async function handlePurchase(product) {
     }
 }
 
-
-// modal fra rebell ub men endret slik at den passer her
-
+// ===========================================================
+// PRODUKT-MODAL
+// ===========================================================
 function openModal(id) {
     const p = products.find(x => x.id === id);
     if (!p) return;
@@ -174,13 +221,11 @@ function openModal(id) {
     document.getElementById("modalStock").innerHTML =
         `<span class="modal-stock-dot ${stock.dot}"></span> ${stock.label}`;
 
-    // Nullstill kjøpsfeltet
     const emailInput = document.getElementById("customerEmail");
     const statusText = document.getElementById("purchaseStatus");
     if (emailInput) emailInput.value = "";
     if (statusText) statusText.style.display = "none";
 
-    // Kjøp-knapp
     const buyBtn = document.getElementById("modalBuyBtn");
     buyBtn.innerText = p.stock > 0 ? "Bestill produkt" : "Utsolgt";
     buyBtn.disabled = p.stock <= 0;
@@ -200,16 +245,20 @@ document.getElementById("modalOverlay").addEventListener("click", e => {
     if (e.target === document.getElementById("modalOverlay")) closeModal();
 });
 
-
-document.querySelectorAll(".filter-tab").forEach(btn => {
+// ===========================================================
+// FILTER-TABS
+// ===========================================================
+document.querySelectorAll(".products-filter-button").forEach(btn => {
     btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-tab").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".products-filter-button").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         loadProducts(btn.dataset.filter);
     });
 });
 
-
+// ===========================================================
+// NAVBAR – SCROLL & HAMBURGER
+// ===========================================================
 const navbar = document.getElementById("navbar");
 const hamburger = document.getElementById("hamburger");
 const navLinks = document.getElementById("navLinks");
@@ -233,12 +282,16 @@ navLinks.querySelectorAll("a").forEach(link => {
     });
 });
 
-
+// ===========================================================
+// TILBAKE TIL TOPPEN
+// ===========================================================
 document.getElementById("backToTop").addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-
+// ===========================================================
+// FADE-UP ANIMASJON
+// ===========================================================
 const fadeObserver = new IntersectionObserver((entries) => {
     entries.forEach(e => {
         if (e.isIntersecting) {
@@ -250,7 +303,9 @@ const fadeObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll(".fade-up").forEach(el => fadeObserver.observe(el));
 
-
+// ===========================================================
+// GALLERI / SLIDER
+// ===========================================================
 let galleryImages = [];
 let currentSlide = 0;
 let autoplayTimer = null;
@@ -324,7 +379,6 @@ function startAutoplay() {
 document.getElementById("sliderPrev")?.addEventListener("click", () => goToSlide(currentSlide - 1));
 document.getElementById("sliderNext")?.addEventListener("click", () => goToSlide(currentSlide + 1));
 
-// Swipe på mobil
 let touchStartX = 0;
 sliderWrapper?.addEventListener("touchstart", e => { touchStartX = e.touches[0].clientX; }, { passive: true });
 sliderWrapper?.addEventListener("touchend", e => {
@@ -332,4 +386,7 @@ sliderWrapper?.addEventListener("touchend", e => {
     if (Math.abs(diff) > 50) goToSlide(currentSlide + (diff > 0 ? 1 : -1));
 });
 
+// ===========================================================
+// INIT
+// ===========================================================
 loadProductsFromFirestore();
