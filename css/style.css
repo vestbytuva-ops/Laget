@@ -30,6 +30,8 @@ h1, h2, h3, h4, h5 {
     line-height: 1.2;
 }
 
+
+
 a { text-decoration: none; color: inherit; }
 button { cursor: pointer; border: none; background: none; font-family: inherit; }
 img { max-width: 100%; display: block; }
@@ -79,10 +81,13 @@ ul { list-style: none; }
     height: 70px;
 }
 
-/* Logo */
 .nav-logo {
-    display: flex; align-items: center; gap: 12px;
+    display: flex; 
+    align-items: center;
+    gap: 12px;
     flex-shrink: 0;
+    cursor: pointer;
+
 }
 .logo-circle {
     width: 44px; height: 44px; border-radius: 50%;

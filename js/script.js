@@ -110,17 +110,15 @@ async function handlePurchase(product) {
     }
 
     buyBtn.disabled = true;
-    buyBtn.innerText = "Behandler...";
+    buyBtn.innerText = "Behandler";
     statusText.style.display = "none";
 
     try {
-        // 1. Oppdater lager i Firestore
         await updateDoc(doc(db, "products", product.id), {
             stock: increment(-1)
         });
 
-        // 2. Send e-post via EmailJS
-        // window.emailjs løser problemet med type="module" og global scope
+
         await window.emailjs.send("service_q00gteb", "template_bnzv2ok", {
             to_email:     kundensEpost,
             product_name: product.name,
@@ -129,8 +127,7 @@ async function handlePurchase(product) {
             order_id:     Date.now().toString().slice(-6) // enkel ordre-ID, f.eks. "391847"
         });
 
-        // 3. Suksess
-        statusText.innerText = "Takk! Bestillingen er bekreftet på e-post.";
+        statusText.innerText = "Takk! Bestillingen er bekreftet på e-post. Vennligst sjekk spam-mappen eller søppelposten dersom du ikke ser den i innboksen.";
         statusText.style.color = "#517033";
         statusText.style.display = "block";
         emailInput.value = "";
@@ -144,7 +141,7 @@ async function handlePurchase(product) {
 
     } catch (error) {
         console.error("Feil ved kjøpsprosess:", error);
-        statusText.innerText = "Noe gikk galt. Varen er reservert, men e-post feilet.";
+        statusText.innerText = "Noe gikk galt.";
         statusText.style.color = "#e63946";
         statusText.style.display = "block";
         buyBtn.disabled = false;
@@ -152,9 +149,9 @@ async function handlePurchase(product) {
     }
 }
 
-// ===========================================================
-// PRODUKT-MODAL
-// ===========================================================
+
+// modal fra rebell ub men endret slik at den passer her
+
 function openModal(id) {
     const p = products.find(x => x.id === id);
     if (!p) return;
@@ -205,9 +202,7 @@ document.getElementById("modalOverlay").addEventListener("click", e => {
     if (e.target === document.getElementById("modalOverlay")) closeModal();
 });
 
-// ===========================================================
-// FILTER-TABS
-// ===========================================================
+
 document.querySelectorAll(".filter-tab").forEach(btn => {
     btn.addEventListener("click", () => {
         document.querySelectorAll(".filter-tab").forEach(b => b.classList.remove("active"));
@@ -216,9 +211,7 @@ document.querySelectorAll(".filter-tab").forEach(btn => {
     });
 });
 
-// ===========================================================
-// NAVBAR – SCROLL & HAMBURGER
-// ===========================================================
+
 const navbar = document.getElementById("navbar");
 const hamburger = document.getElementById("hamburger");
 const navLinks = document.getElementById("navLinks");
@@ -242,16 +235,12 @@ navLinks.querySelectorAll("a").forEach(link => {
     });
 });
 
-// ===========================================================
-// TILBAKE TIL TOPPEN
-// ===========================================================
+
 document.getElementById("backToTop").addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-// ===========================================================
-// FADE-UP ANIMASJON
-// ===========================================================
+
 const fadeObserver = new IntersectionObserver((entries) => {
     entries.forEach(e => {
         if (e.isIntersecting) {
@@ -263,9 +252,7 @@ const fadeObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll(".fade-up").forEach(el => fadeObserver.observe(el));
 
-// ===========================================================
-// GALLERI / SLIDER
-// ===========================================================
+
 let galleryImages = [];
 let currentSlide = 0;
 let autoplayTimer = null;
@@ -347,7 +334,4 @@ sliderWrapper?.addEventListener("touchend", e => {
     if (Math.abs(diff) > 50) goToSlide(currentSlide + (diff > 0 ? 1 : -1));
 });
 
-// ===========================================================
-// INIT
-// ===========================================================
 loadProductsFromFirestore();

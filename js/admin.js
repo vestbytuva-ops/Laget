@@ -87,10 +87,10 @@ function startListening() {
 async function saveProduct(data) {
     if (editingId) {
         await updateDoc(doc(db, "products", editingId), data);
-        showToast("Produkt oppdatert! ✓");
+        showToast("Produkt oppdatert!");
     } else {
         await addDoc(collection(db, "products"), data);
-        showToast("Produkt lagt til! ✓");
+        showToast("Produkt lagt til!");
     }
 }
 
@@ -121,7 +121,7 @@ document.getElementById("adminSave").addEventListener("click", async () => {
     }
 
     const btn = document.getElementById("adminSave");
-    btn.textContent = "Lagrer...";
+    btn.textContent = "Lagrer";
     btn.disabled = true;
 
     await saveProduct({ name, category, price, stock, description: desc, imageUrl: adminImageBase64 || "" });
@@ -170,7 +170,7 @@ document.getElementById("adminImage").addEventListener("change", function () {
     reader.readAsDataURL(file);
 });
 
-// ------- PRODUKTLISTE -------
+// produkt verdier
 function getStockStatus(stock) {
     if (stock <= 0) return { label: "Utsolgt", cls: "out-of-stock" };
     if (stock <= 4) return { label: "Få igjen", cls: "low-stock" };
@@ -259,7 +259,7 @@ function editProduct(id) {
 }
 
 
-// ------- GALLERI -------
+// galleri
 let galleryImageBase64 = "";
 
 document.getElementById("galleryAddBtn").addEventListener("click", () => {
@@ -342,7 +342,7 @@ function renderGalleryList(images) {
     });
 }
 
-// ------- TOAST -------
+// popup melding
 function showToast(msg) {
     const t = document.getElementById("toast");
     t.textContent = msg;
