@@ -20,7 +20,6 @@ const app = initializeApp(firebaseConfig);
 const db  = getFirestore(app);
 const auth = getAuth(app);
 
-// ------- VARIABLER -------
 let products = [];
 let editingId = null;
 let adminImageBase64 = "";
@@ -30,7 +29,6 @@ const categoryLabels = {
     interior: "Interiør", blomster: "Blomster"
 };
 
-// ------- AUTH -------
 onAuthStateChanged(auth, user => {
     if (user) {
         document.getElementById("loginPage").style.display = "none";
@@ -50,7 +48,7 @@ document.getElementById("loginBtn").addEventListener("click", async () => {
     const btn      = document.getElementById("loginBtn");
 
     errorEl.classList.remove("show");
-    btn.textContent = "Logger inn...";
+    btn.textContent = "Logger inn";
     btn.disabled = true;
 
     try {

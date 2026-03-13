@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dokumentasjon – LAGET</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/documentation.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="nav-inner">
+        <a href="./index.html" class="nav-logo">
+            <div>
+                <span class="logo-text">LAGET</span>
+                <span class="logo-sub">— Siden 2025 —</span>
+            </div>
+        </a>
+        <a href="./index.html" class="nav-back">
+            Tilbake til nettsiden
+        </a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Hei!</h1>
+    <p>Velkommen til dokumentasjonssiden for LAGET. Skroll ned for å lære mer om hvordan nettsiden ble bygget.</p>
+    <div class="scroll-hint">
+        <span>Skroll</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <span class="section-tag reveal">Bakgrunn</span>
+        <h2 class="section-title reveal reveal-delay-1">Er du nysgjerrig på hvordan nettsiden ble laget?</h2>
+        <p class="section-body reveal reveal-delay-2">
+            LAGET er en elevbedrift ved Ås videregående skole, startet i 2025. Nettsiden ble bygget fra bunnen av av elevene selv — uten ferdig mal eller drag-and-drop. Alt fra design til kode er gjort med egne hender og mye læring underveis.
+        </p>
+    </div>
+</section>
+
+<!-- VERKTØY -->
+<section class="section">
+    <div class="container">
+        <span class="section-tag reveal">Teknologi</span>
+        <h2 class="section-title reveal reveal-delay-1">Hva brukte vi?</h2>
+        <p class="section-body reveal reveal-delay-2">Her er verktøyene og teknologiene som ble brukt for å bygge nettsiden:</p>
+        <div class="tools-grid">
+            <div class="tool-card reveal reveal-delay-1">
+                <div class="tool-name">Firebase</div>
+                <div class="tool-desc">Database for produkter og galleri. Oppdateres live uten å laste siden på nytt.</div>
+            </div>
+            <div class="tool-card reveal reveal-delay-2">
+                <div class="tool-name">HTML / CSS / JS</div>
+                <div class="tool-desc">Ren vanilla kode — ingen rammeverk. Alt bygget fra bunnen av.</div>
+            </div>
+            <div class="tool-card reveal reveal-delay-3">
+                <div class="tool-name">Netlify</div>
+                <div class="tool-desc">Gratis hosting som gjør nettsiden tilgjengelig for alle.</div>
+            </div>
+            <div class="tool-card reveal reveal-delay-4">
+                <div class="tool-name">Web3Forms</div>
+                <div class="tool-desc">Sender bestillingsbekreftelse til kunder automatisk via e-post.</div>
+            </div>
+            <div class="tool-card reveal reveal-delay-1">
+                <div class="tool-name">Claude AI</div>
+                <div class="tool-desc">Design underveis i prosjektet og kilde til prototype.</div>
+            </div>
+            <div class="tool-card reveal reveal-delay-2">
+                <div class="tool-name">Google Fonts</div>
+                <div class="tool-desc">Josefin Sans og Nunito for typografi og visuell stil.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LOGG -->
+<section class="section">
+    <div class="container">
+        <span class="section-tag reveal">Utviklingslogg</span>
+        <h2 class="section-title reveal reveal-delay-1">Hva skjedde underveis?</h2>
+        <div class="log-list">
+            <div class="log-item reveal">
+                <div class="log-dot">1</div>
+                <div class="log-content">
+                    <div class="log-date">Oppstart – 2025</div>
+                    <div class="log-text">Elevbedriften LAGET stiftes</div>
+                    <div class="log-sub">Idéen om en nettbutikk for håndlagde produkter tar form. Domene og hosting settes opp på Netlify.</div>
+                </div>
+            </div>
+            <div class="log-item reveal reveal-delay-1">
+                <div class="log-dot">2</div>
+                <div class="log-content">
+                    <div class="log-date">Design</div>
+                    <div class="log-text">Visuell identitet og fargepalett</div>
+                    <div class="log-sub">Grønn og beige som hovedfarger. Josefin Sans for logo og titler, Nunito for brødtekst.</div>
+                </div>
+            </div>
+            <div class="log-item reveal reveal-delay-2">
+                <div class="log-dot">3</div>
+                <div class="log-content">
+                    <div class="log-date">Utvikling</div>
+                    <div class="log-text">Nettside bygges fra bunnen</div>
+                    <div class="log-sub">HTML, CSS og JavaScript uten rammeverk. Produkter, galleri, modal og admin-panel.</div>
+                </div>
+            </div>
+            <div class="log-item reveal reveal-delay-3">
+                <div class="log-dot">4</div>
+                <div class="log-content">
+                    <div class="log-date">Firebase</div>
+                    <div class="log-text">Database koblet til nettsiden</div>
+                    <div class="log-sub">Produkter og galleri lagres i Firestore og oppdateres live på nettsiden uten reload.</div>
+                </div>
+            </div>
+            <div class="log-item reveal reveal-delay-4">
+                <div class="log-dot">5</div>
+                <div class="log-content">
+                    <div class="log-date">Bestilling</div>
+                    <div class="log-text">Kjøpsfunksjon og e-post</div>
+                    <div class="log-sub">Kunder kan bestille produkter og får automatisk bekreftelse på e-post via Web3Forms.</div>
+                </div>
+            </div>
+            <div class="log-item reveal reveal-delay-5">
+                <div class="log-dot">6</div>
+                <div class="log-content">
+                    <div class="log-date">Lansering – 2026</div>
+                    <div class="log-text">Nettsiden er live!</div>
+                    <div class="log-sub">laget.netlify.app er tilgjengelig for alle. Produkter og galleri oppdateres fortløpende.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <span class="section-tag reveal">Credits</span>
+        <h2 class="section-title reveal reveal-delay-1">Sjekk oss på GitHub</h2>
+        <ul class="section-body reveal reveal-delay-2">
+            <li><a href="github.com/laget" target="_blank">Tuvarakan Thillainathan - Backend</a></li>
+            <li><a href="github.com/laget-design" target="_blank">Dino Brænd Andresen - Designer og Frontend</a></li>
+        </ul>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="docs-footer">
+    <div>
+        <span class="logo-text">LAGET</span>
+        <span class="logo-sub">— Siden 2025 —</span>
+    </div>
+    <p>Ås videregående skole · 2025–2026</p>
+</footer>
+
+<script src="./js/documentation.js"></script>
+</body>
+</html>

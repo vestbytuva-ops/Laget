@@ -92,9 +92,7 @@ function loadProducts(filter = "alle") {
     });
 }
 
-// ===========================================================
-// KJØP / EMAILJS
-// ===========================================================
+
 async function handlePurchase(product) {
     const emailInput = document.getElementById("customerEmail");
     const statusText = document.getElementById("purchaseStatus");
