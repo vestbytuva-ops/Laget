@@ -68,7 +68,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 /* ── HERO ── */
 .hero {
-    min-height: 100vh;
+    min-height: 100vh; min-height: 100dvh;
     width: 100%;
     display: flex; align-items: center; justify-content: center; flex-direction: column;
     text-align: center;
@@ -110,7 +110,7 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
 
 /* ── SEKSJONER ── */
 .section {
-    min-height: 100vh;
+    min-height: 100vh; min-height: 100dvh;
     width: 100%;
     display: flex; align-items: center; justify-content: center;
     padding: 120px 24px;
