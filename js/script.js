@@ -243,13 +243,10 @@ document.addEventListener("keydown", function(event) {
 });
 
 // samme men på mobil
+
 let tapCount = 0;
 
-const logo = document.getElementById("logo");
-
-logo.addEventListener("click", function(event) {
-    event.preventDefault(); // stopper refresh
-
+document.getElementById("logo").addEventListener("click", function() {
     tapCount++;
 
     if (tapCount === 5) {
@@ -259,7 +256,7 @@ logo.addEventListener("click", function(event) {
 
     setTimeout(() => {
         tapCount = 0;
-    }, 1500);
+    }, 2000);
 });
 
 
