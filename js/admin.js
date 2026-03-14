@@ -100,7 +100,7 @@ async function deleteProduct(id) {
 // ===== STATISTIKK =====
 function updateStats() {
     document.getElementById("statTotal").textContent = products.length;
-    document.getElementById("statInStock").textContent = products.filter(p => p.stock > 0).length;
+    document.getElementById("statInStock").textContent = products.reduce((sum, p) => sum + (p.stock || 0), 0);
     document.getElementById("statOutOfStock").textContent = products.filter(p => p.stock <= 0).length;
 }
 
