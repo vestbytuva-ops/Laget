@@ -1,6 +1,3 @@
-// ===========================================================
-// FIREBASE INIT
-// ===========================================================
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
     getFirestore,
@@ -24,9 +21,9 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// ===========================================================
+
 // VARIABLER
-// ===========================================================
+
 const productsContainer = document.getElementById("productsGrid");
 let products = [];
 let currentFilter = "alle";
@@ -38,9 +35,9 @@ const categoryLabels = {
     blomster: "Blomster"
 };
 
-// ===========================================================
+
 // FIRESTORE – PRODUKTER
-// ===========================================================
+
 function loadProductsFromFirestore() {
     onSnapshot(collection(db, "products"), (snapshot) => {
         products = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -48,9 +45,7 @@ function loadProductsFromFirestore() {
     });
 }
 
-// ===========================================================
 // RENDER PRODUKTER
-// ===========================================================
 function getStockStatus(stock) {
     if (stock <= 0) return { label: "Utsolgt", cls: "out-of-stock", dot: "black" };
     if (stock <= 4) return { label: "Få igjen", cls: "low-stock", dot: "yellow" };
@@ -91,9 +86,8 @@ function loadProducts(filter = "alle") {
     });
 }
 
-// ===========================================================
 // KJØP / EMAILJS
-// ===========================================================
+
 async function handlePurchase(product) {
     const emailInput = document.getElementById("customerEmail");
     const statusText = document.getElementById("purchaseStatus");
@@ -115,7 +109,6 @@ async function handlePurchase(product) {
     const ordreId = Date.now().toString().slice(-6);
 
     try {
-        // 1. Oppdater lager i Firestore (aldri under 0)
         if (product.stock <= 0) {
             throw new Error("Produktet er utsolgt.");
         }
@@ -123,7 +116,6 @@ async function handlePurchase(product) {
             stock: increment(-1)
         });
 
-        // 2. Send e-post via EmailJS
         await window.emailjs.send("service_q00gteb", "template_bnzv2ok", {
             to_email:     kundensEpost,
             product_name: product.name,
@@ -132,8 +124,7 @@ async function handlePurchase(product) {
             order_id:     ordreId
         });
 
-        // 3. Suksess
-        statusText.innerText = "Takk! Bestillingsbekreftelse er sendt til din e-post. Sjekk spam hvis du ikke finner den.";
+        statusText.innerText = "Takk! Bestillingsbekreftelse er sendt til din e-post. Sjekk spam eller søppelpost hvis du ikke finner den.";
         statusText.style.color = "#517033";
         statusText.style.display = "block";
         emailInput.value = "";
@@ -147,7 +138,7 @@ async function handlePurchase(product) {
 
     } catch (error) {
         console.error("Feil ved kjøpsprosess:", error);
-        statusText.innerText = "Noe gikk galt. Varen er reservert — ta kontakt med oss direkte.";
+        statusText.innerText = "Noe gikk galt. Ta kontakt direkte med oss.";
         statusText.style.color = "#e63946";
         statusText.style.display = "block";
         buyBtn.disabled = false;
@@ -155,9 +146,9 @@ async function handlePurchase(product) {
     }
 }
 
-// ===========================================================
+
 // PRODUKT-MODAL
-// ===========================================================
+
 function openModal(id) {
     const p = products.find(x => x.id === id);
     if (!p) return;
@@ -206,9 +197,7 @@ document.getElementById("modalOverlay").addEventListener("click", e => {
     if (e.target === document.getElementById("modalOverlay")) closeModal();
 });
 
-// ===========================================================
 // FILTER-TABS
-// ===========================================================
 document.querySelectorAll(".products-filter-button").forEach(btn => {
     btn.addEventListener("click", () => {
         document.querySelectorAll(".products-filter-button").forEach(b => b.classList.remove("active"));
@@ -217,9 +206,9 @@ document.querySelectorAll(".products-filter-button").forEach(btn => {
     });
 });
 
-// ===========================================================
+
 // NAVBAR – SCROLL & HAMBURGER
-// ===========================================================
+
 const navbar = document.getElementById("navbar");
 const hamburger = document.getElementById("hamburger");
 const navLinks = document.getElementById("navLinks");
@@ -243,16 +232,16 @@ navLinks.querySelectorAll("a").forEach(link => {
     });
 });
 
-// ===========================================================
+
 // TILBAKE TIL TOPPEN
-// ===========================================================
+
 document.getElementById("backToTop").addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-// ===========================================================
+
 // FADE-UP ANIMASJON
-// ===========================================================
+
 const fadeObserver = new IntersectionObserver((entries) => {
     entries.forEach(e => {
         if (e.isIntersecting) {
@@ -264,9 +253,9 @@ const fadeObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll(".fade-up").forEach(el => fadeObserver.observe(el));
 
-// ===========================================================
+
 // GALLERI / SLIDER
-// ===========================================================
+
 let galleryImages = [];
 let currentSlide = 0;
 let autoplayTimer = null;
@@ -347,7 +336,7 @@ sliderWrapper?.addEventListener("touchend", e => {
     if (Math.abs(diff) > 50) goToSlide(currentSlide + (diff > 0 ? 1 : -1));
 });
 
-// ===========================================================
+
 // INIT
-// ===========================================================
+
 loadProductsFromFirestore();
