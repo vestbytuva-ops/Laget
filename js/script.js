@@ -92,35 +92,37 @@ function loadProducts(filter = "alle") {
 }
 
 // ===========================================================
-// KJØP / WEB3FORMS
+// KJØP / EMAILJS
 // ===========================================================
-
 async function handlePurchase(product) {
     const emailInput = document.getElementById("customerEmail");
     const statusText = document.getElementById("purchaseStatus");
     const buyBtn = document.getElementById("modalBuyBtn");
- 
+
     const kundensEpost = emailInput ? emailInput.value.trim() : "";
- 
+
     if (!kundensEpost || !kundensEpost.includes("@")) {
         statusText.innerText = "Skriv inn en gyldig e-post.";
         statusText.style.color = "#e63946";
         statusText.style.display = "block";
         return;
     }
- 
+
     buyBtn.disabled = true;
     buyBtn.innerText = "Behandler...";
     statusText.style.display = "none";
- 
+
     const ordreId = Date.now().toString().slice(-6);
- 
+
     try {
-        // 1. Oppdater lager i Firestore
+        // 1. Oppdater lager i Firestore (aldri under 0)
+        if (product.stock <= 0) {
+            throw new Error("Produktet er utsolgt.");
+        }
         await updateDoc(doc(db, "products", product.id), {
             stock: increment(-1)
         });
- 
+
         // 2. Send e-post via EmailJS
         await window.emailjs.send("service_q00gteb", "template_bnzv2ok", {
             to_email:     kundensEpost,
@@ -129,20 +131,20 @@ async function handlePurchase(product) {
             image_url:    product.imageUrl || "",
             order_id:     ordreId
         });
- 
+
         // 3. Suksess
         statusText.innerText = "Takk! Bestillingsbekreftelse er sendt til din e-post. Sjekk spam hvis du ikke finner den.";
         statusText.style.color = "#517033";
         statusText.style.display = "block";
         emailInput.value = "";
- 
+
         setTimeout(() => {
             closeModal();
             buyBtn.disabled = false;
             buyBtn.innerText = "Bestill produkt";
             statusText.style.display = "none";
         }, 3000);
- 
+
     } catch (error) {
         console.error("Feil ved kjøpsprosess:", error);
         statusText.innerText = "Noe gikk galt. Varen er reservert — ta kontakt med oss direkte.";
