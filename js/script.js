@@ -242,9 +242,14 @@ document.addEventListener("keydown", function(event) {
     }
 });
 
+// samme men på mobil
 let tapCount = 0;
 
-document.getElementById("logo").addEventListener("click", function() {
+const logo = document.getElementById("logo");
+
+logo.addEventListener("click", function(event) {
+    event.preventDefault(); // stopper refresh
+
     tapCount++;
 
     if (tapCount === 5) {
@@ -254,8 +259,9 @@ document.getElementById("logo").addEventListener("click", function() {
 
     setTimeout(() => {
         tapCount = 0;
-    }, 2000);
+    }, 1500);
 });
+
 
 
 // TILBAKE TIL TOPPEN
