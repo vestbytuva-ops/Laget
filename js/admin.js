@@ -110,7 +110,7 @@ document.getElementById("adminSave").addEventListener("click", async () => {
     const category = document.getElementById("adminCategory").value;
     const price    = parseFloat(document.getElementById("adminPrice").value);
     const stock    = parseInt(document.getElementById("adminStock").value);
-    const desc     = document.getElementById("adminDesc").value.trim();
+    const desc     = document.getElementById("adminDescription").value.trim();
 
     if (!name || isNaN(price) || isNaN(stock)) {
         showToast("Fyll ut alle obligatoriske felt (*)");
@@ -138,7 +138,7 @@ function resetForm() {
     document.getElementById("adminCategory").value = "sesong";
     document.getElementById("adminPrice").value = "";
     document.getElementById("adminStock").value = "";
-    document.getElementById("adminDesc").value = "";
+    document.getElementById("adminDescription").value = "";
     document.getElementById("adminImage").value = "";
     document.getElementById("imageUploadText").style.display = "";
     document.getElementById("formTitle").textContent = "Legg til produkt";
@@ -245,7 +245,7 @@ function editProduct(id) {
     document.getElementById("adminCategory").value = p.category;
     document.getElementById("adminPrice").value = p.price;
     document.getElementById("adminStock").value = p.stock;
-    document.getElementById("adminDesc").value = p.description || "";
+    document.getElementById("adminDescription").value = p.description || "";
     adminImageBase64 = p.imageUrl || "";
 
     const area = document.getElementById("imageUploadArea");

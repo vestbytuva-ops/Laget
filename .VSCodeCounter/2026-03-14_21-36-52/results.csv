@@ -1,0 +1,16 @@
+"filename", "language", "JavaScript", "Markdown", "HTML", "JSON", "PostCSS", "YAML", "comment", "blank", "total"
+"c:\Users\vestb\Documents\GitHub\LagetNettside\README.md", "Markdown", 0, 62, 0, 0, 0, 0, 0, 27, 89
+"c:\Users\vestb\Documents\GitHub\LagetNettside\admin.html", "HTML", 0, 0, 164, 0, 0, 0, 0, 17, 181
+"c:\Users\vestb\Documents\GitHub\LagetNettside\asset\site.webmanifest", "JSON", 0, 0, 0, 1, 0, 0, 0, 0, 1
+"c:\Users\vestb\Documents\GitHub\LagetNettside\css\admin.css", "PostCSS", 0, 0, 0, 0, 234, 0, 11, 37, 282
+"c:\Users\vestb\Documents\GitHub\LagetNettside\css\documentation.css", "PostCSS", 0, 0, 0, 0, 187, 0, 8, 17, 212
+"c:\Users\vestb\Documents\GitHub\LagetNettside\css\style.css", "PostCSS", 0, 0, 0, 0, 1045, 0, 20, 179, 1244
+"c:\Users\vestb\Documents\GitHub\LagetNettside\dataconnect\dataconnect.yaml", "YAML", 0, 0, 0, 0, 0, 11, 2, 1, 14
+"c:\Users\vestb\Documents\GitHub\LagetNettside\dataconnect\example\connector.yaml", "YAML", 0, 0, 0, 0, 0, 1, 0, 1, 2
+"c:\Users\vestb\Documents\GitHub\LagetNettside\documentation.html", "HTML", 0, 0, 154, 0, 0, 0, 0, 10, 164
+"c:\Users\vestb\Documents\GitHub\LagetNettside\firebase.json", "JSON", 0, 0, 0, 10, 0, 0, 0, 1, 11
+"c:\Users\vestb\Documents\GitHub\LagetNettside\index.html", "HTML", 0, 0, 178, 0, 0, 0, 0, 14, 192
+"c:\Users\vestb\Documents\GitHub\LagetNettside\js\admin.js", "JavaScript", 309, 0, 0, 0, 0, 0, 8, 48, 365
+"c:\Users\vestb\Documents\GitHub\LagetNettside\js\documentation.js", "JavaScript", 14, 0, 0, 0, 0, 0, 3, 2, 19
+"c:\Users\vestb\Documents\GitHub\LagetNettside\js\script.js", "JavaScript", 282, 0, 0, 0, 0, 0, 12, 76, 370
+"Total", "-", 605, 62, 496, 11, 1466, 12, 64, 430, 3146
