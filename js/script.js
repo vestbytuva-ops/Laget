@@ -197,6 +197,7 @@ document.getElementById("modalOverlay").addEventListener("click", e => {
     if (e.target === document.getElementById("modalOverlay")) closeModal();
 });
 
+
 // FILTER-TABS
 document.querySelectorAll(".products-filter-button").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -205,6 +206,7 @@ document.querySelectorAll(".products-filter-button").forEach(btn => {
         loadProducts(btn.dataset.filter);
     });
 });
+
 
 
 // NAVBAR – SCROLL & HAMBURGER
@@ -231,6 +233,15 @@ navLinks.querySelectorAll("a").forEach(link => {
         document.body.style.overflow = "";
     });
 });
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.ctrlKey && event.shiftKey && event.key === "A") {
+        const adminLink = document.getElementById("adminLink");
+        adminLink.style.display = "inline";
+    }
+});
+
 
 
 // TILBAKE TIL TOPPEN
