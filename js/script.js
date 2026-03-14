@@ -242,6 +242,20 @@ document.addEventListener("keydown", function(event) {
     }
 });
 
+let tapCount = 0;
+
+document.getElementById("logo").addEventListener("click", function() {
+    tapCount++;
+
+    if (tapCount === 5) {
+        document.getElementById("adminLink").style.display = "inline";
+        tapCount = 0;
+    }
+
+    setTimeout(() => {
+        tapCount = 0;
+    }, 2000);
+});
 
 
 // TILBAKE TIL TOPPEN
