@@ -94,96 +94,55 @@ function loadProducts(filter = "alle") {
 // ===========================================================
 // KJØP / WEB3FORMS
 // ===========================================================
+
 async function handlePurchase(product) {
     const emailInput = document.getElementById("customerEmail");
     const statusText = document.getElementById("purchaseStatus");
     const buyBtn = document.getElementById("modalBuyBtn");
-
+ 
     const kundensEpost = emailInput ? emailInput.value.trim() : "";
-
+ 
     if (!kundensEpost || !kundensEpost.includes("@")) {
         statusText.innerText = "Skriv inn en gyldig e-post.";
         statusText.style.color = "#e63946";
         statusText.style.display = "block";
         return;
     }
-
+ 
     buyBtn.disabled = true;
     buyBtn.innerText = "Behandler...";
     statusText.style.display = "none";
-
+ 
     const ordreId = Date.now().toString().slice(-6);
-
+ 
     try {
         // 1. Oppdater lager i Firestore
         await updateDoc(doc(db, "products", product.id), {
             stock: increment(-1)
         });
-
-        // 2. Send e-post via Web3Forms
-        const response = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                access_key: "DIN_ACCESS_KEY_HER", // 👈 lim inn din Web3Forms Access Key her
-                subject: `Ny bestilling: ${product.name} (#${ordreId})`,
-                from_name: "LAGET Nettside",
-                replyto: kundensEpost,
-                email: kundensEpost,
-                botcheck: "",
-                // Melding til deg (admin)
-                message: `
-Ny bestilling mottatt!
-
-Produkt:  ${product.name}
-Pris:     ${product.price} kr
-Ordre:    #${ordreId}
-Kunde:    ${kundensEpost}
-                `.trim(),
-                // Auto-reply til kunden
-                "autoreply": true,
-                "autoreply_subject": `Takk for bestillingen din hos LAGET! 🌿`,
-                "autoreply_message": `
-Hei!
-
-Takk for at du bestilte hos LAGET 🌿
-
-Her er en oppsummering av bestillingen din:
-━━━━━━━━━━━━━━━━━━━━━━━━
-Produkt:  ${product.name}
-Pris:     ${product.price} kr
-Ordre:    #${ordreId}
-━━━━━━━━━━━━━━━━━━━━━━━━
-
-Vi tar kontakt med deg snart for å avtale henting eller levering.
-Har du spørsmål? Svar på denne e-posten.
-
-Med vennlig hilsen,
-LAGET – Elevbedrift ved Ås videregående skole
-laget.netlify.app
-                `.trim()
-            })
+ 
+        // 2. Send e-post via EmailJS
+        await window.emailjs.send("service_q00gteb", "template_bnzv2ok", {
+            to_email:     kundensEpost,
+            product_name: product.name,
+            price:        product.price + " kr",
+            image_url:    product.imageUrl || "",
+            order_id:     ordreId
         });
-
-        const result = await response.json();
-
-        if (result.success) {
-            // 3. Suksess
-            statusText.innerText = "Takk! Bestillingsbekreftelse er sendt til din e-post. 🎉";
-            statusText.style.color = "#517033";
-            statusText.style.display = "block";
-            emailInput.value = "";
-
-            setTimeout(() => {
-                closeModal();
-                buyBtn.disabled = false;
-                buyBtn.innerText = "Bestill produkt";
-                statusText.style.display = "none";
-            }, 3000);
-        } else {
-            throw new Error(result.message || "Web3Forms feil");
-        }
-
+ 
+        // 3. Suksess
+        statusText.innerText = "Takk! Bestillingsbekreftelse er sendt til din e-post. Sjekk spam hvis du ikke finner den.";
+        statusText.style.color = "#517033";
+        statusText.style.display = "block";
+        emailInput.value = "";
+ 
+        setTimeout(() => {
+            closeModal();
+            buyBtn.disabled = false;
+            buyBtn.innerText = "Bestill produkt";
+            statusText.style.display = "none";
+        }, 3000);
+ 
     } catch (error) {
         console.error("Feil ved kjøpsprosess:", error);
         statusText.innerText = "Noe gikk galt. Varen er reservert — ta kontakt med oss direkte.";
