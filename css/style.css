@@ -89,6 +89,9 @@ header.scrolled {
     box-shadow: 0 1px 32px rgba(35, 31, 32, 0.08);
 }
 
+#adminLink {
+    display: none;
+}
 .nav-inner {
     max-width: 1200px;
     margin: 0 auto;
