@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handlekurv – LAGET</title>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function(){ emailjs.init("uGeyRDyvICfijv5W3"); })();
+    </script>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="./asset/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./asset/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./asset/favicon-16x16.png">
+    <link rel="manifest" href="./asset/site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/cart.css">
+</head>
+<body>
+
+    <header id="cartNavbar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-text">LAGET</span>
+            </a>
+            <a href="index.html" class="nav-back">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                Tilbake til produkter
+            </a>
+        </div>
+    </header>
+
+    <main class="cart-main">
+        <div class="cart-container">
+
+            <div class="cart-header">
+                <span class="section-tag">Din bestilling</span>
+                <h1>Handlekurv</h1>
+            </div>
+
+            <div class="cart-layout" id="cartLayout">
+
+                <div class="cart-items-col">
+                    <div id="cartItemsList"></div>
+                </div>
+
+                <div class="cart-summary-col" id="cartSummaryCol">
+                    <div class="cart-summary-card">
+                        <h3>Oppsummering</h3>
+                        <div class="summary-lines" id="summaryLines"></div>
+                        <div class="summary-total">
+                            <span>Totalt</span>
+                            <span id="summaryTotal">0 kr</span>
+                        </div>
+                        <div class="summary-form">
+                            <label for="cartEmail">E-post for bekreftelse</label>
+                            <input type="email" id="cartEmail" placeholder="navn@eksempel.no">
+                            <button id="orderBtn" class="order-btn">Fullfør bestilling</button>
+                            <p id="orderStatus" class="order-status"></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="cart-empty" id="cartEmpty" style="display:none;">
+                <div class="cart-empty-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <path d="M16 10a4 4 0 01-8 0"/>
+                    </svg>
+                </div>
+                <h2>Handlekurven er tom</h2>
+                <p>Gå tilbake og legg til produkter du ønsker å bestille.</p>
+                <a href="index.html#produkter" class="empty-btn">Se produkter</a>
+            </div>
+
+        </div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <script type="module" src="./js/cart.js"></script>
+</body>
+</html>

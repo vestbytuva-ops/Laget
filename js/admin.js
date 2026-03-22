@@ -21,14 +21,16 @@ const auth = getAuth(app);
 
 let products = [];
 let editingId = null;
-let adminImageBase64 = "";
 
 const categoryLabels = {
-    sesong: "Sesong", aksessoarer: "Aksessoarer",
-    interior: "Interiør", blomster: "Blomster"
+    sesong: "Sesong",
+    aksessoarer: "Aksessoarer",
+    interior: "Interiør",
+    blomster: "Blomster"
 };
 
-// ===== AUTH =====
+// ─── AUTH ─────────────────────────────────────────────────────
+
 onAuthStateChanged(auth, user => {
     if (user) {
         document.getElementById("loginPage").style.display = "none";
@@ -72,7 +74,8 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
     await signOut(auth);
 });
 
-// ===== FIRESTORE =====
+// ─── FIRESTORE ────────────────────────────────────────────────
+
 function startListening() {
     onSnapshot(collection(db, "products"), snapshot => {
         products = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -97,20 +100,23 @@ async function deleteProduct(id) {
     if (editingId === id) resetForm();
 }
 
-// ===== STATISTIKK =====
+// ─── STATISTIKK ───────────────────────────────────────────────
+
 function updateStats() {
     document.getElementById("statTotal").textContent = products.length;
     document.getElementById("statInStock").textContent = products.reduce((sum, p) => sum + Math.max(0, p.stock || 0), 0);
     document.getElementById("statOutOfStock").textContent = products.filter(p => p.stock <= 0).length;
 }
 
-// ===== SKJEMA =====
+// ─── PRODUKTSKJEMA ────────────────────────────────────────────
+
 document.getElementById("adminSave").addEventListener("click", async () => {
     const name     = document.getElementById("adminName").value.trim();
     const category = document.getElementById("adminCategory").value;
     const price    = parseFloat(document.getElementById("adminPrice").value);
     const stock    = parseInt(document.getElementById("adminStock").value);
     const desc     = document.getElementById("adminDescription").value.trim();
+    const imageUrl = document.getElementById("adminImageUrl").value.trim();
 
     if (!name || isNaN(price) || isNaN(stock)) {
         showToast("Fyll ut alle obligatoriske felt (*)");
@@ -121,7 +127,7 @@ document.getElementById("adminSave").addEventListener("click", async () => {
     saveBtn.textContent = "Lagrer...";
     saveBtn.disabled = true;
 
-    await saveProduct({ name, category, price, stock, description: desc, imageUrl: adminImageBase64 || "" });
+    await saveProduct({ name, category, price, stock, description: desc, imageUrl });
     resetForm();
 
     saveBtn.textContent = "Lagre produkt";
@@ -133,45 +139,22 @@ document.getElementById("resetFormBtn").addEventListener("click", resetForm);
 
 function resetForm() {
     editingId = null;
-    adminImageBase64 = "";
     document.getElementById("adminName").value = "";
     document.getElementById("adminCategory").value = "sesong";
     document.getElementById("adminPrice").value = "";
     document.getElementById("adminStock").value = "";
     document.getElementById("adminDescription").value = "";
-    document.getElementById("adminImage").value = "";
-    document.getElementById("imageUploadText").style.display = "";
+    document.getElementById("adminImageUrl").value = "";
     document.getElementById("formTitle").textContent = "Legg til produkt";
 
     const resetBtn = document.getElementById("resetFormBtn");
-    resetBtn.classList.remove("visible");
     resetBtn.style.display = "none";
 
-    const thumb = document.getElementById("imageUploadArea").querySelector(".preview-thumb");
-    if (thumb) thumb.remove();
     document.querySelectorAll(".product-list-item").forEach(i => i.classList.remove("editing"));
 }
 
-// ===== BILDE =====
-document.getElementById("adminImage").addEventListener("change", function () {
-    const file = this.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-        adminImageBase64 = e.target.result;
-        document.getElementById("imageUploadText").style.display = "none";
-        const area = document.getElementById("imageUploadArea");
-        const old = area.querySelector(".preview-thumb");
-        if (old) old.remove();
-        const img = document.createElement("img");
-        img.src = adminImageBase64;
-        img.className = "preview-thumb";
-        area.prepend(img);
-    };
-    reader.readAsDataURL(file);
-});
+// ─── PRODUKTLISTE ─────────────────────────────────────────────
 
-// ===== PRODUKTLISTE =====
 function getStockStatus(stock) {
     if (stock <= 0) return { label: "Utsolgt", cls: "out-of-stock" };
     if (stock <= 4) return { label: "Få igjen", cls: "low-stock" };
@@ -237,37 +220,21 @@ function editProduct(id) {
 
     editingId = id;
     document.getElementById("formTitle").textContent = "Rediger produkt";
-
-    const resetBtn = document.getElementById("resetFormBtn");
-    resetBtn.style.display = "inline-flex";
+    document.getElementById("resetFormBtn").style.display = "inline-flex";
 
     document.getElementById("adminName").value = p.name;
     document.getElementById("adminCategory").value = p.category;
     document.getElementById("adminPrice").value = p.price;
     document.getElementById("adminStock").value = p.stock;
     document.getElementById("adminDescription").value = p.description || "";
-    adminImageBase64 = p.imageUrl || "";
-
-    const area = document.getElementById("imageUploadArea");
-    const old = area.querySelector(".preview-thumb");
-    if (old) old.remove();
-    if (p.imageUrl) {
-        document.getElementById("imageUploadText").style.display = "none";
-        const img = document.createElement("img");
-        img.src = p.imageUrl;
-        img.className = "preview-thumb";
-        area.prepend(img);
-    } else {
-        document.getElementById("imageUploadText").style.display = "";
-    }
+    document.getElementById("adminImageUrl").value = p.imageUrl || "";
 
     document.querySelectorAll(".product-list-item").forEach(i => i.classList.remove("editing"));
     document.querySelector(`.product-list-item[data-id="${id}"]`)?.classList.add("editing");
     document.getElementById("formCard").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-// ===== GALLERI =====
-let galleryImageBase64 = "";
+// ─── GALLERI ──────────────────────────────────────────────────
 
 document.getElementById("galleryAddBtn").addEventListener("click", () => {
     const form = document.getElementById("galleryUploadForm");
@@ -279,40 +246,26 @@ document.getElementById("galleryCancelBtn").addEventListener("click", () => {
     resetGalleryForm();
 });
 
-document.getElementById("galleryImageInput").addEventListener("change", function () {
-    const file = this.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = e => {
-        galleryImageBase64 = e.target.result;
-        document.getElementById("galleryUploadText").style.display = "none";
-        const area = document.getElementById("galleryUploadArea");
-        const old = area.querySelector(".preview-thumb");
-        if (old) old.remove();
-        const img = document.createElement("img");
-        img.src = galleryImageBase64;
-        img.className = "preview-thumb";
-        area.prepend(img);
-    };
-    reader.readAsDataURL(file);
-});
-
 document.getElementById("gallerySaveBtn").addEventListener("click", async () => {
-    if (!galleryImageBase64) { showToast("Velg et bilde først."); return; }
+    const url = document.getElementById("galleryImageUrl").value.trim();
+    if (!url) {
+        showToast("Lim inn en bilde-URL først.");
+        return;
+    }
     const caption = document.getElementById("galleryCaption").value.trim();
-    await addDoc(collection(db, "gallery"), { imageUrl: galleryImageBase64, caption, order: Date.now() });
+    await addDoc(collection(db, "gallery"), {
+        imageUrl: url,
+        caption,
+        order: Date.now()
+    });
     showToast("Bilde lagt til i galleriet!");
     document.getElementById("galleryUploadForm").style.display = "none";
     resetGalleryForm();
 });
 
 function resetGalleryForm() {
-    galleryImageBase64 = "";
+    document.getElementById("galleryImageUrl").value = "";
     document.getElementById("galleryCaption").value = "";
-    document.getElementById("galleryImageInput").value = "";
-    document.getElementById("galleryUploadText").style.display = "";
-    const old = document.getElementById("galleryUploadArea").querySelector(".preview-thumb");
-    if (old) old.remove();
 }
 
 onSnapshot(collection(db, "gallery"), snapshot => {
@@ -341,6 +294,7 @@ function renderGalleryList(images) {
             <div class="product-thumb"><img src="${img.imageUrl}" alt="${img.caption || ''}"></div>
             <div class="product-info">
                 <h4>${img.caption || '(Ingen bildetekst)'}</h4>
+                <span style="font-size:0.75rem;color:#5a5455;">${img.imageUrl.startsWith("data:") ? "Lagret bilde (base64)" : img.imageUrl.length > 60 ? img.imageUrl.slice(0, 60) + "..." : img.imageUrl}</span>
             </div>
             <button class="delete-btn" data-gallery-delete="${img.id}" title="Slett">✕</button>
         </div>
@@ -356,7 +310,6 @@ function renderGalleryList(images) {
     });
 }
 
-// ===== TOAST =====
 function showToast(msg) {
     const t = document.getElementById("toast");
     t.textContent = msg;

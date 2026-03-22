@@ -39,7 +39,6 @@
         </div>
     </div>
 
-  
     <div id="adminPage">
 
         <nav class="admin-navbar">
@@ -60,7 +59,6 @@
 
         <main class="admin-main">
 
-    
             <div class="stats-row" id="statsRow">
                 <div class="stat-card">
                     <div class="stat-num" id="statTotal">0</div>
@@ -78,7 +76,6 @@
 
             <div class="admin-grid">
 
-        
                 <div class="card" id="formCard">
                     <div class="card-header">
                         <h3 id="formTitle">Legg til produkt</h3>
@@ -113,11 +110,8 @@
                             <textarea id="adminDescription" placeholder="Kort beskrivelse av produktet..."></textarea>
                         </div>
                         <div class="field">
-                            <label>Produktbilde</label>
-                            <div class="image-upload-area" id="imageUploadArea">
-                                <p id="imageUploadText">Klikk eller dra et bilde hit</p>
-                                <input type="file" id="adminImage" accept="image/*">
-                            </div>
+                            <label for="adminImageUrl">Produktbilde (URL)</label>
+                            <input type="url" id="adminImageUrl" placeholder="https://eksempel.com/bilde.jpg">
                         </div>
                         <div class="form-actions">
                             <button class="form-save-button" id="adminSave">Lagre produkt</button>
@@ -126,7 +120,6 @@
                     </div>
                 </div>
 
-    
                 <div class="card">
                     <div class="card-header">
                         <h3>Alle produkter</h3>
@@ -137,7 +130,7 @@
                 </div>
 
             </div>
-        
+
             <div class="gallery-admin-section">
                 <div class="card">
                     <div class="card-header">
@@ -145,14 +138,9 @@
                         <button class="gallery-add-button" id="galleryAddBtn">+ Legg til bilde</button>
                     </div>
                     <div class="card-body gallery-upload-form" id="galleryUploadForm" style="display:none;">
-                        <div class="form-row">
-                            <div class="field gallery-image-field">
-                                <label>Bilde *</label>
-                                <div class="image-upload-area" id="galleryUploadArea">
-                                    <p id="galleryUploadText">Klikk eller dra et bilde hit</p>
-                                    <input type="file" id="galleryImageInput" accept="image/*">
-                                </div>
-                            </div>
+                        <div class="field">
+                            <label for="galleryImageUrl">Bilde-URL *</label>
+                            <input type="url" id="galleryImageUrl" placeholder="https://eksempel.com/bilde.jpg">
                         </div>
                         <div class="field">
                             <label for="galleryCaption">Bildetekst (valgfritt)</label>

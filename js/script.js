@@ -4,7 +4,6 @@ import {
     collection,
     doc,
     updateDoc,
-    deleteDoc,
     increment,
     onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
@@ -21,9 +20,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-
 // VARIABLER
-
 const productsContainer = document.getElementById("productsGrid");
 let products = [];
 let currentFilter = "alle";
@@ -35,8 +32,51 @@ const categoryLabels = {
     blomster: "Blomster"
 };
 
+// ─── HANDLEKURV ───────────────────────────────────────────────
 
-// FIRESTORE – PRODUKTER
+function getCart() {
+    try { return JSON.parse(localStorage.getItem("laget_cart")) || []; }
+    catch { return []; }
+}
+
+function saveCart(cart) {
+    localStorage.setItem("laget_cart", JSON.stringify(cart));
+    updateCartBadge();
+}
+
+function addToCart(product) {
+    const cart = getCart();
+    const existing = cart.find(item => item.id === product.id);
+    if (existing) {
+        existing.qty = Math.min(existing.qty + 1, product.stock);
+    } else {
+        cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            category: product.category,
+            imageUrl: product.imageUrl || "",
+            stock: product.stock,
+            qty: 1
+        });
+    }
+    saveCart(cart);
+}
+
+function updateCartBadge() {
+    const cart = getCart();
+    const total = cart.reduce((sum, item) => sum + item.qty, 0);
+    const badge = document.getElementById("cartBadge");
+    if (!badge) return;
+    if (total > 0) {
+        badge.textContent = total;
+        badge.style.display = "flex";
+    } else {
+        badge.style.display = "none";
+    }
+}
+
+// ─── FIRESTORE – PRODUKTER ────────────────────────────────────
 
 function loadProductsFromFirestore() {
     onSnapshot(collection(db, "products"), (snapshot) => {
@@ -45,7 +85,6 @@ function loadProductsFromFirestore() {
     });
 }
 
-// RENDER PRODUKTER
 function getStockStatus(stock) {
     if (stock <= 0) return { label: "Utsolgt", cls: "out-of-stock", dot: "black" };
     if (stock <= 4) return { label: "Få igjen", cls: "low-stock", dot: "yellow" };
@@ -54,6 +93,8 @@ function getStockStatus(stock) {
 
 function loadProducts(filter = "alle") {
     currentFilter = filter;
+    if (!productsContainer) return;
+
     const filtered = filter === "alle" ? products : products.filter(p => p.category === filter);
 
     if (filtered.length === 0) {
@@ -86,68 +127,14 @@ function loadProducts(filter = "alle") {
     });
 }
 
-// KJØP / EMAILJS
+// ─── MODAL ───────────────────────────────────────────────────
 
-async function handlePurchase(product) {
-    const emailInput = document.getElementById("customerEmail");
-    const statusText = document.getElementById("purchaseStatus");
-    const buyBtn = document.getElementById("modalBuyBtn");
-
-    const kundensEpost = emailInput ? emailInput.value.trim() : "";
-
-    if (!kundensEpost || !kundensEpost.includes("@")) {
-        statusText.innerText = "Skriv inn en gyldig e-post.";
-        statusText.style.color = "#e63946";
-        statusText.style.display = "block";
-        return;
-    }
-
-    buyBtn.disabled = true;
-    buyBtn.innerText = "Behandler...";
-    statusText.style.display = "none";
-
-    const ordreId = Date.now().toString().slice(-6);
-
-    try {
-        if (product.stock <= 0) {
-            throw new Error("Produktet er utsolgt.");
-        }
-        await updateDoc(doc(db, "products", product.id), {
-            stock: increment(-1)
-        });
-
-        await window.emailjs.send("service_q00gteb", "template_bnzv2ok", {
-            to_email:     kundensEpost,
-            product_name: product.name,
-            price:        product.price + " kr",
-            image_url:    product.imageUrl || "",
-            order_id:     ordreId
-        });
-
-        statusText.innerText = "Takk! Bestillingsbekreftelse er sendt til din e-post. Sjekk spam eller søppelpost hvis du ikke finner den.";
-        statusText.style.color = "#517033";
-        statusText.style.display = "block";
-        emailInput.value = "";
-
-        setTimeout(() => {
-            closeModal();
-            buyBtn.disabled = false;
-            buyBtn.innerText = "Bestill produkt";
-            statusText.style.display = "none";
-        }, 3000);
-
-    } catch (error) {
-        console.error("Feil ved kjøpsprosess:", error);
-        statusText.innerText = "Noe gikk galt. Ta kontakt direkte med oss.";
-        statusText.style.color = "#e63946";
-        statusText.style.display = "block";
-        buyBtn.disabled = false;
-        buyBtn.innerText = "Prøv igjen";
-    }
+function setEl(id, value, isHTML = false) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (isHTML) el.innerHTML = value;
+    else el.textContent = value;
 }
-
-
-// PRODUKT-MODAL
 
 function openModal(id) {
     const p = products.find(x => x.id === id);
@@ -156,49 +143,57 @@ function openModal(id) {
     const stock = getStockStatus(p.stock);
     const modalImg = document.getElementById("modalImg");
 
-    const existing = modalImg.querySelector("img");
-    if (existing) existing.remove();
-
-    if (p.imageUrl) {
-        const img = document.createElement("img");
-        img.src = p.imageUrl;
-        img.alt = p.name;
-        modalImg.prepend(img);
+    if (modalImg) {
+        const existing = modalImg.querySelector("img");
+        if (existing) existing.remove();
+        if (p.imageUrl) {
+            const img = document.createElement("img");
+            img.src = p.imageUrl;
+            img.alt = p.name;
+            modalImg.prepend(img);
+        }
     }
 
-    document.getElementById("modalCategory").textContent = categoryLabels[p.category] || p.category;
-    document.getElementById("modalName").textContent = p.name;
-    document.getElementById("modalPrice").textContent = `${p.price} kr`;
-    document.getElementById("modalDesc").textContent = p.description;
-    document.getElementById("modalStock").innerHTML =
-        `<span class="modal-stock-dot ${stock.dot}"></span> ${stock.label}`;
+    setEl("modalCategory", categoryLabels[p.category] || p.category);
+    setEl("modalName", p.name);
+    setEl("modalPrice", `${p.price} kr`);
+    setEl("modalDesc", p.description);
+    setEl("modalStock", `<span class="modal-stock-dot ${stock.dot}"></span> ${stock.label}`, true);
 
-    const emailInput = document.getElementById("customerEmail");
-    const statusText = document.getElementById("purchaseStatus");
-    if (emailInput) emailInput.value = "";
-    if (statusText) statusText.style.display = "none";
+    const addBtn = document.getElementById("modalAddToCart");
+    if (addBtn) {
+        if (p.stock <= 0) {
+            addBtn.textContent = "Utsolgt";
+            addBtn.disabled = true;
+        } else {
+            addBtn.textContent = "Legg i handlekurv";
+            addBtn.disabled = false;
+            addBtn.onclick = () => {
+                addToCart(p);
+                showToast(`${p.name} lagt i handlekurven`);
+                closeModal();
+            };
+        }
+    }
 
-    const buyBtn = document.getElementById("modalBuyBtn");
-    buyBtn.innerText = p.stock > 0 ? "Bestill produkt" : "Utsolgt";
-    buyBtn.disabled = p.stock <= 0;
-    buyBtn.onclick = () => handlePurchase(p);
-
-    document.getElementById("modalOverlay").classList.add("open");
+    const overlay = document.getElementById("modalOverlay");
+    if (overlay) overlay.classList.add("open");
     document.body.style.overflow = "hidden";
 }
 
 function closeModal() {
-    document.getElementById("modalOverlay").classList.remove("open");
+    const overlay = document.getElementById("modalOverlay");
+    if (overlay) overlay.classList.remove("open");
     document.body.style.overflow = "";
 }
 
-document.getElementById("modalClose").addEventListener("click", closeModal);
-document.getElementById("modalOverlay").addEventListener("click", e => {
+document.getElementById("modalClose")?.addEventListener("click", closeModal);
+document.getElementById("modalOverlay")?.addEventListener("click", e => {
     if (e.target === document.getElementById("modalOverlay")) closeModal();
 });
 
+// ─── FILTER-TABS ──────────────────────────────────────────────
 
-// FILTER-TABS
 document.querySelectorAll(".products-filter-button").forEach(btn => {
     btn.addEventListener("click", () => {
         document.querySelectorAll(".products-filter-button").forEach(b => b.classList.remove("active"));
@@ -207,68 +202,56 @@ document.querySelectorAll(".products-filter-button").forEach(btn => {
     });
 });
 
-
-
-// NAVBAR – SCROLL & HAMBURGER
+// ─── NAVBAR ───────────────────────────────────────────────────
 
 const navbar = document.getElementById("navbar");
 const hamburger = document.getElementById("hamburger");
 const navLinks = document.getElementById("navLinks");
 
 window.addEventListener("scroll", () => {
-    navbar.classList.toggle("scrolled", window.scrollY > 20);
-    document.getElementById("backToTop").classList.toggle("visible", window.scrollY > 400);
+    if (navbar) navbar.classList.toggle("scrolled", window.scrollY > 20);
+    document.getElementById("backToTop")?.classList.toggle("visible", window.scrollY > 400);
 });
 
-hamburger.addEventListener("click", () => {
+hamburger?.addEventListener("click", () => {
     hamburger.classList.toggle("open");
-    navLinks.classList.toggle("open");
-    document.body.style.overflow = navLinks.classList.contains("open") ? "hidden" : "";
+    navLinks?.classList.toggle("open");
+    document.body.style.overflow = navLinks?.classList.contains("open") ? "hidden" : "";
 });
 
-navLinks.querySelectorAll("a").forEach(link => {
+navLinks?.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
-        hamburger.classList.remove("open");
-        navLinks.classList.remove("open");
+        hamburger?.classList.remove("open");
+        navLinks?.classList.remove("open");
         document.body.style.overflow = "";
     });
 });
 
 document.addEventListener("keydown", function(event) {
-
     if (event.ctrlKey && event.shiftKey && event.key === "A") {
         const adminLink = document.getElementById("adminLink");
-        adminLink.style.display = "inline";
+        if (adminLink) adminLink.style.display = "inline";
     }
 });
-
-// samme men på mobil
 
 let tapCount = 0;
-
-document.getElementById("logo").addEventListener("click", function() {
+document.getElementById("logo")?.addEventListener("click", function() {
     tapCount++;
-
     if (tapCount === 5) {
-        document.getElementById("adminLink").style.display = "inline";
+        const adminLink = document.getElementById("adminLink");
+        if (adminLink) adminLink.style.display = "inline";
         tapCount = 0;
     }
-
-    setTimeout(() => {
-        tapCount = 0;
-    }, 2000);
+    setTimeout(() => { tapCount = 0; }, 2000);
 });
 
+// ─── TILBAKE TIL TOPPEN ───────────────────────────────────────
 
-
-// TILBAKE TIL TOPPEN
-
-document.getElementById("backToTop").addEventListener("click", () => {
+document.getElementById("backToTop")?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-
-// FADE-UP ANIMASJON
+// ─── FADE-UP ──────────────────────────────────────────────────
 
 const fadeObserver = new IntersectionObserver((entries) => {
     entries.forEach(e => {
@@ -281,8 +264,7 @@ const fadeObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll(".fade-up").forEach(el => fadeObserver.observe(el));
 
-
-// GALLERI / SLIDER
+// ─── GALLERI / SLIDER ─────────────────────────────────────────
 
 let galleryImages = [];
 let currentSlide = 0;
@@ -331,15 +313,15 @@ function renderSlider() {
 }
 
 function goToSlide(index) {
-    const slides = sliderTrack.querySelectorAll(".slider-slide");
-    const dots   = sliderDots.querySelectorAll(".slider-dot");
-    if (slides[currentSlide]) slides[currentSlide].classList.remove("active");
-    if (dots[currentSlide])   dots[currentSlide].classList.remove("active");
+    const slides = sliderTrack?.querySelectorAll(".slider-slide");
+    const dots   = sliderDots?.querySelectorAll(".slider-dot");
+    if (slides?.[currentSlide]) slides[currentSlide].classList.remove("active");
+    if (dots?.[currentSlide])   dots[currentSlide].classList.remove("active");
 
     currentSlide = (index + galleryImages.length) % galleryImages.length;
 
-    if (slides[currentSlide]) slides[currentSlide].classList.add("active");
-    if (dots[currentSlide])   dots[currentSlide].classList.add("active");
+    if (slides?.[currentSlide]) slides[currentSlide].classList.add("active");
+    if (dots?.[currentSlide])   dots[currentSlide].classList.add("active");
 
     updateSliderPosition();
     startAutoplay();
@@ -364,7 +346,17 @@ sliderWrapper?.addEventListener("touchend", e => {
     if (Math.abs(diff) > 50) goToSlide(currentSlide + (diff > 0 ? 1 : -1));
 });
 
+// ─── TOAST ────────────────────────────────────────────────────
 
-// INIT
+function showToast(msg) {
+    const t = document.getElementById("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 3000);
+}
 
+// ─── INIT ─────────────────────────────────────────────────────
+
+updateCartBadge();
 loadProductsFromFirestore();
