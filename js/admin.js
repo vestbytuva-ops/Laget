@@ -296,13 +296,19 @@ function renderOrderList() {
                 </div>
                 <div class="order-right">
                     <span class="order-total">${order.totalt} kr</span>
-                    <span class="order-status-badge ${s.cls}">${s.label}</span>
                     <button class="delete-btn order-delete-btn" data-order-delete="${order.id}" title="Slett">✕</button>
                 </div>
             </div>
             <div class="order-products">${produkter}</div>
         </div>`;
     }).join("");
+
+    list.querySelectorAll(".order-status-select").forEach(sel => {
+        sel.addEventListener("change", async () => {
+            await updateDoc(doc(db, "orders", sel.dataset.id), { status: sel.value });
+            showToast("Status oppdatert!");
+        });
+    });
 
     list.querySelectorAll(".order-delete-btn").forEach(btn => {
         btn.addEventListener("click", async () => {
