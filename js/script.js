@@ -188,7 +188,9 @@ function closeModal() {
     const scrollY = parseInt(document.body.style.top || "0") * -1;
     document.body.classList.remove("modal-open");
     document.body.style.top = "";
+    document.documentElement.style.scrollBehavior = "auto";
     window.scrollTo(0, scrollY);
+    setTimeout(() => { document.documentElement.style.scrollBehavior = ""; }, 100);
 
     const overlay = document.getElementById("modalOverlay");
     if (overlay) overlay.classList.remove("open");

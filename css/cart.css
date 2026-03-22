@@ -151,12 +151,12 @@ header {
 
 .cart-layout--visible {
     display: grid;
-    grid-template-columns: 1fr 360px;
-    gap: 28px;
+    grid-template-columns: 1fr 280px;
+    gap: 20px;
     align-items: start;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
     .cart-layout--visible {
         grid-template-columns: 1fr;
     }
