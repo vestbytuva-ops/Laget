@@ -852,6 +852,13 @@ header.scrolled {
     margin: 0;
 }
 
+.footer::before {
+    content: '';
+    display: block;
+    height: 40px;
+    background: var(--dark);
+}
+
 .footer-map {
     width: 100%;
     height: 340px;
