@@ -92,9 +92,8 @@ img {
 .login-logo {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 32px;
     justify-content: center;
+    margin-bottom: 32px;
 }
 
 .logo-text {
@@ -102,15 +101,6 @@ img {
     font-weight: 700;
     font-size: 1.2rem;
     letter-spacing: 0.12em;
-}
-
-.logo-sub {
-    font-family: 'Josefin Sans', sans-serif;
-    font-size: 0.55rem;
-    letter-spacing: 0.15em;
-    color: var(--beige);
-    display: block;
-    margin-top: -2px;
 }
 
 .login-card h2 {
@@ -159,7 +149,6 @@ img {
 .login-submit-button:hover {
     background: var(--green-hover);
     transform: translateY(-1px);
-    box-shadow: 0 4px 16px rgba(81, 112, 51, 0.3);
 }
 
 .login-back {
@@ -320,7 +309,38 @@ img {
     padding: 36px 24px;
 }
 
-/* ===== GRID – like brede og like høye ===== */
+/* ===== STATISTIKK ===== */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.stat-num {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--green);
+}
+
+.stat-label {
+    font-size: 0.78rem;
+    color: #5a5455;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* ===== PRODUKTGRID ===== */
 .admin-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -441,37 +461,6 @@ img {
     margin-top: 20px;
 }
 
-/* ===== STATISTIKK ===== */
-.stats-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 28px;
-}
-
-.stat-card {
-    background: var(--white);
-    border-radius: var(--radius);
-    padding: 20px;
-    box-shadow: var(--shadow);
-    text-align: center;
-}
-
-.stat-num {
-    font-family: 'Josefin Sans', sans-serif;
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--green);
-}
-
-.stat-label {
-    font-size: 0.78rem;
-    color: #5a5455;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-}
-
 /* ===== PRODUKTLISTE ===== */
 .product-list-item {
     display: flex;
@@ -573,21 +562,7 @@ img {
     color: #c0392b;
 }
 
-.empty-state {
-    text-align: center;
-    padding: 40px 20px;
-    color: #5a5455;
-    font-size: 0.88rem;
-}
-
-.empty-state svg {
-    width: 40px;
-    height: 40px;
-    stroke: var(--beige);
-    margin: 0 auto 12px;
-}
-
-/* ===== VIS FLERE-KNAPP ===== */
+/* ===== VIS FLERE ===== */
 .show-more-btn {
     display: flex;
     align-items: center;
@@ -613,94 +588,22 @@ img {
     background: rgba(81, 112, 51, 0.03);
 }
 
-/* ===== GALLERI ===== */
-.gallery-admin-section {
-    margin-top: 28px;
-}
-
-.gallery-add-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 7px 16px;
-    border-radius: 50px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    font-family: 'Nunito', sans-serif;
-    background: var(--green);
-    color: var(--white);
-    transition: var(--transition);
-}
-
-.gallery-add-button:hover {
-    background: var(--green-hover);
-}
-
-.gallery-upload-form {
-    border-bottom: 1px solid var(--light-beige);
-    padding-bottom: 24px;
-    margin-bottom: 8px;
-}
-
-.gallery-image-field {
-    grid-column: 1 / -1;
-}
-
-.gallery-list-body {
-    padding: 16px;
-}
-
-/* ===== TOAST ===== */
-.toast {
-    position: fixed;
-    bottom: 32px;
-    left: 50%;
-    transform: translateX(-50%) translateY(80px);
-    background: var(--dark);
-    color: var(--white);
-    padding: 14px 28px;
-    border-radius: 50px;
+/* ===== TOM TILSTAND ===== */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #5a5455;
     font-size: 0.88rem;
-    font-weight: 600;
-    box-shadow: var(--shadow-lg);
-    z-index: 9999;
-    opacity: 0;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
 }
 
-.toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-}
-
-/* ===== RESPONSIV ===== */
-@media (max-width: 900px) {
-    .admin-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .stats-row {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .form-row {
-        grid-template-columns: 1fr;
-    }
-
-    .stats-row {
-        grid-template-columns: 1fr;
-    }
-
-    .admin-user-email {
-        display: none;
-    }
-
-    .login-card {
-        padding: 32px 24px;
-    }
+.empty-state svg {
+    width: 40px;
+    height: 40px;
+    stroke: var(--beige);
 }
 
 /* ===== ORDRER ===== */
@@ -884,36 +787,97 @@ img {
     margin-left: auto;
 }
 
-/* stats-row 4 kolonner */
-.stats-row {
-    grid-template-columns: repeat(4, 1fr);
+/* ===== GALLERI ===== */
+.gallery-admin-section {
+    margin-top: 28px;
 }
 
+.gallery-add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 16px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: 'Nunito', sans-serif;
+    background: var(--green);
+    color: var(--white);
+    transition: var(--transition);
+}
+
+.gallery-add-button:hover {
+    background: var(--green-hover);
+}
+
+.gallery-upload-form {
+    border-bottom: 1px solid var(--light-beige);
+    padding-bottom: 24px;
+    margin-bottom: 8px;
+}
+
+.gallery-list-body {
+    padding: 16px;
+}
+
+/* ===== TOAST ===== */
+.toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--dark);
+    color: var(--white);
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    z-index: 9999;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ===== RESPONSIV ===== */
 @media (max-width: 900px) {
+    .admin-grid {
+        grid-template-columns: 1fr;
+    }
+
     .stats-row {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 600px) {
-    .stats-row {
+    .form-row {
         grid-template-columns: 1fr;
     }
-}
 
-.empty-state {
-    text-align: center;
-    padding: 40px 20px;
-    color: #5a5455;
-    font-size: 0.88rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-}
+    .stats-row {
+        grid-template-columns: 1fr 1fr;
+    }
 
-.empty-state svg {
-    width: 40px;
-    height: 40px;
-    stroke: var(--beige);
+    .admin-user-email {
+        display: none;
+    }
+
+    .login-card {
+        padding: 32px 24px;
+    }
+
+    .order-filter-tabs {
+        gap: 4px;
+    }
+
+    .order-filter-btn {
+        padding: 4px 10px;
+        font-size: 0.7rem;
+    }
 }

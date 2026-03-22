@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="no">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin – LAGET</title>
-    <link rel="preconnect" href="./asset/android-chrome-192x192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="./asset/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="./asset/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="./asset/favicon-16x16.png">
@@ -23,15 +22,15 @@
             <p class="login-sub">Kun for admin</p>
             <div class="login-error" id="loginError"></div>
             <div class="field">
-                <label for="loginE-post">E-post</label>
-                <input type="email" id="loginE-post" placeholder="laget.noreply@gmail.com" autocomplete="email">
+                <label for="loginEmail">E-post</label>
+                <input type="email" id="loginEmail" placeholder="laget.noreply@gmail.com" autocomplete="email">
             </div>
             <div class="field">
-                <label for="loginPassord">Passord</label>
-                <input type="password" id="loginPassord" placeholder="Passord" autocomplete="current-password">
+                <label for="loginPassword">Passord</label>
+                <input type="password" id="loginPassword" placeholder="Passord" autocomplete="current-password">
             </div>
             <button class="login-submit-button" id="loginBtn">Logg inn</button>
-            <p class="login-back"><a href="./index.html">Til nettsiden</a></p>
+            <p class="login-back"><a href="./index.html">Tilbake til nettsiden</a></p>
         </div>
     </div>
 
@@ -44,8 +43,8 @@
                     <span class="admin-badge">Admin</span>
                 </div>
                 <div class="admin-nav-right">
-                    <a href="./index.html" class="back-link">To website</a>
-                    <span class="admin-user-email" id="adminUserE-post"></span>
+                    <a href="./index.html" class="back-link">Til nettsiden</a>
+                    <span class="admin-user-email" id="adminUserEmail"></span>
                     <button class="admin-logout-button" id="logoutBtn">Logg ut</button>
                 </div>
             </div>
@@ -83,7 +82,7 @@
                     <div class="card-body">
                         <div class="field">
                             <label for="adminName">Produktnavn *</label>
-                            <input type="text" id="adminName" placeholder="Product name">
+                            <input type="text" id="adminName" placeholder="Navn på produkt">
                         </div>
                         <div class="field">
                             <label for="adminCategory">Kategori *</label>
@@ -105,17 +104,17 @@
                             </div>
                         </div>
                         <div class="field">
-                            <label for="adminBeskrivelse">Beskrivelse</label>
-                            <textarea id="adminBeskrivelse" placeholder="Short description..."></textarea>
+                            <label for="adminDescription">Beskrivelse</label>
+                            <textarea id="adminDescription" placeholder="Kort beskrivelse av produktet..."></textarea>
                         </div>
                         <div class="field">
                             <label for="adminImageUrl">Produktbilde (URL)</label>
-                            <input type="url" id="adminImageUrl" placeholder="https://example.com/image.jpg">
+                            <input type="url" id="adminImageUrl" placeholder="https://eksempel.com/bilde.jpg">
                             <p class="field-hint">Lim inn en direkte lenke til bildet.</p>
                         </div>
                         <div class="form-actions">
                             <button class="form-save-button" id="adminSave">Lagre produkt</button>
-                            <button class="form-cancel-button" id="adminAvbryt">Avbryt</button>
+                            <button class="form-cancel-button" id="adminCancel">Avbryt</button>
                         </div>
                     </div>
                 </div>
@@ -134,7 +133,7 @@
             <div class="orders-section">
                 <div class="card">
                     <div class="card-header">
-                        <h3>Orders</h3>
+                        <h3>Ordrer</h3>
                         <div class="order-filter-tabs" id="orderFilterTabs">
                             <button class="order-filter-btn active" data-filter="all">Alle</button>
                             <button class="order-filter-btn" data-filter="ny">Ny</button>
@@ -153,15 +152,15 @@
             <div class="gallery-admin-section">
                 <div class="card">
                     <div class="card-header">
-                        <h3>Gallery</h3>
-                        <button class="gallery-add-button" id="galleryAddBtn">+ + Legg til bilde</button>
+                        <h3>Galleri</h3>
+                        <button class="gallery-add-button" id="galleryAddBtn">+ Legg til bilde</button>
                     </div>
                     <div class="card-body gallery-upload-form" id="galleryUploadForm" style="display:none;">
                         <div class="field">
-                            <label for="galleryImageUrl">Image URL *</label>
-                            <input type="url" id="galleryImageUrl" placeholder="https://example.com/image.jpg">
+                            <label for="galleryImageUrl">Bilde-URL *</label>
+                            <input type="url" id="galleryImageUrl" placeholder="https://eksempel.com/bilde.jpg">
                             <p class="field-hint">
-                                Lim inn en direkte lenke til bildet. Tip: upload to
+                                Lim inn en direkte lenke til bildet. Tips: last opp til
                                 <a href="https://imgur.com" target="_blank">Imgur</a>
                                 for gratis bildehosting.
                             </p>
@@ -172,7 +171,7 @@
                         </div>
                         <div class="form-actions">
                             <button class="form-save-button" id="gallerySaveBtn">Lagre bilde</button>
-                            <button class="form-cancel-button" id="galleryAvbrytBtn">Avbryt</button>
+                            <button class="form-cancel-button" id="galleryCancelBtn">Avbryt</button>
                         </div>
                     </div>
                     <div class="card-body gallery-list-body">
