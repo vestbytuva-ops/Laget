@@ -178,13 +178,13 @@ function openModal(id) {
 
     const overlay = document.getElementById("modalOverlay");
     if (overlay) overlay.classList.add("open");
-    document.body.style.overflow = "hidden";
+    document.body.classList.add("modal-open");
 }
 
 function closeModal() {
     const overlay = document.getElementById("modalOverlay");
     if (overlay) overlay.classList.remove("open");
-    document.body.style.overflow = "";
+    document.body.classList.remove("modal-open");
 }
 
 document.getElementById("modalClose")?.addEventListener("click", closeModal);

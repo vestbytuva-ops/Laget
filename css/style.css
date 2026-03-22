@@ -987,10 +987,10 @@ header.scrolled {
 }
 
 /* ===== ANIMASJONER ===== */
-.fade-up {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
+body.modal-open {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
 }
 
 .fade-up.visible {
