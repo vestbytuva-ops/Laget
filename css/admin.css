@@ -615,34 +615,40 @@ img {
     padding: 16px;
 }
 
-.order-filter-tabs {
+.order-search-wrap {
     display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-}
-
-.order-filter-btn {
-    padding: 5px 12px;
+    align-items: center;
+    gap: 8px;
+    background: var(--light-beige);
     border-radius: 50px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    font-family: 'Nunito', sans-serif;
+    padding: 7px 14px;
     border: 1.5px solid var(--beige);
-    color: var(--dark);
-    background: none;
-    cursor: pointer;
     transition: var(--transition);
+    min-width: 260px;
 }
 
-.order-filter-btn:hover {
+.order-search-wrap:focus-within {
     border-color: var(--green);
-    color: var(--green);
+    background: var(--white);
 }
 
-.order-filter-btn.active {
-    background: var(--green);
-    color: var(--white);
-    border-color: var(--green);
+.order-search-wrap svg {
+    stroke: #5a5455;
+    flex-shrink: 0;
+}
+
+.order-search-wrap input {
+    border: none;
+    background: transparent;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.82rem;
+    color: var(--dark);
+    outline: none;
+    width: 100%;
+}
+
+.order-search-wrap input::placeholder {
+    color: #aaa;
 }
 
 .order-item {
@@ -692,17 +698,9 @@ img {
 
 .order-right {
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 6px;
+    align-items: center;
+    gap: 10px;
     flex-shrink: 0;
-}
-
-.order-total {
-    font-family: 'Josefin Sans', sans-serif;
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--dark);
 }
 
 .order-status-badge {
@@ -749,42 +747,11 @@ img {
     border-radius: 50px;
 }
 
-.order-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding-top: 10px;
-    border-top: 1px solid var(--light-beige);
-}
-
-.order-status-label {
-    font-size: 0.75rem;
+.order-total {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1rem;
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #5a5455;
-}
-
-.order-status-select {
-    padding: 6px 10px;
-    border: 1.5px solid var(--beige);
-    border-radius: var(--radius-sm);
-    font-family: 'Nunito', sans-serif;
-    font-size: 0.82rem;
     color: var(--dark);
-    background: var(--white);
-    cursor: pointer;
-    transition: var(--transition);
-    flex: 1;
-}
-
-.order-status-select:focus {
-    outline: none;
-    border-color: var(--green);
-}
-
-.order-delete-btn {
-    margin-left: auto;
 }
 
 /* ===== GALLERI ===== */

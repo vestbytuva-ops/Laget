@@ -253,22 +253,21 @@ function editProduct(id) {
     document.getElementById("formCard").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-// ─── ORDRELISTE ───────────────────────────────────────────────
+// ─── ORDRESØK ─────────────────────────────────────────────────
 
-document.getElementById("orderFilterTabs").querySelectorAll(".order-filter-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-        document.querySelectorAll(".order-filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        orderFilter = btn.dataset.filter;
-        renderOrderList();
-    });
-});
+document.getElementById("orderSearch").addEventListener("input", () => renderOrderList());
 
 function renderOrderList() {
-    const list = document.getElementById("orderList");
-    const filtered = orderFilter === "all"
-        ? allOrders
-        : allOrders.filter(o => o.status === orderFilter);
+    const list  = document.getElementById("orderList");
+    const query = document.getElementById("orderSearch").value.trim().toLowerCase();
+
+    const filtered = query
+        ? allOrders.filter(o =>
+            (o.email || "").toLowerCase().includes(query) ||
+            (o.datoVist || "").toLowerCase().includes(query) ||
+            (o.ordreId || "").toString().includes(query)
+          )
+        : allOrders;
 
     if (filtered.length === 0) {
         list.innerHTML = `<div class="empty-state">
@@ -277,7 +276,7 @@ function renderOrderList() {
                 <line x1="3" y1="6" x2="21" y2="6"/>
                 <path d="M16 10a4 4 0 01-8 0"/>
             </svg>
-            Ingen ordrer ennå.
+            ${query ? "Ingen ordrer funnet." : "Ingen ordrer ennå."}
         </div>`;
         return;
     }
@@ -298,28 +297,12 @@ function renderOrderList() {
                 <div class="order-right">
                     <span class="order-total">${order.totalt} kr</span>
                     <span class="order-status-badge ${s.cls}">${s.label}</span>
+                    <button class="delete-btn order-delete-btn" data-order-delete="${order.id}" title="Slett">✕</button>
                 </div>
             </div>
             <div class="order-products">${produkter}</div>
-            <div class="order-actions">
-                <label class="order-status-label">Status:</label>
-                <select class="order-status-select" data-id="${order.id}">
-                    <option value="ny"        ${order.status === "ny"        ? "selected" : ""}>Ny</option>
-                    <option value="behandles" ${order.status === "behandles" ? "selected" : ""}>Behandles</option>
-                    <option value="sendt"     ${order.status === "sendt"     ? "selected" : ""}>Sendt</option>
-                    <option value="fullfort"  ${order.status === "fullfort"  ? "selected" : ""}>Fullført</option>
-                </select>
-                <button class="delete-btn order-delete-btn" data-order-delete="${order.id}" title="Slett">✕</button>
-            </div>
         </div>`;
     }).join("");
-
-    list.querySelectorAll(".order-status-select").forEach(sel => {
-        sel.addEventListener("change", async () => {
-            await updateDoc(doc(db, "orders", sel.dataset.id), { status: sel.value });
-            showToast("Status oppdatert!");
-        });
-    });
 
     list.querySelectorAll(".order-delete-btn").forEach(btn => {
         btn.addEventListener("click", async () => {
