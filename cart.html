@@ -21,7 +21,7 @@
 </head>
 <body>
 
-    <header id="cartNavbar">
+    <header>
         <div class="nav-inner">
             <a href="index.html" class="nav-logo">
                 <span class="logo-text">LAGET</span>
@@ -33,39 +33,18 @@
         </div>
     </header>
 
-    <main class="cart-main">
+    <main>
         <div class="cart-container">
 
-            <!-- HANDLEKURV-VISNING -->
+            <!-- HANDLEKURV -->
             <div id="cartView">
                 <div class="cart-header">
                     <span class="section-tag">Din bestilling</span>
                     <h1>Handlekurv</h1>
                 </div>
 
-                <div class="cart-layout" id="cartLayout">
-                    <div class="cart-items-col">
-                        <div id="cartItemsList"></div>
-                    </div>
-                    <div class="cart-summary-col" id="cartSummaryCol">
-                        <div class="cart-summary-card">
-                            <h3>Oppsummering</h3>
-                            <div class="summary-lines" id="summaryLines"></div>
-                            <div class="summary-total">
-                                <span>Totalt</span>
-                                <span id="summaryTotal">0 kr</span>
-                            </div>
-                            <div class="summary-form">
-                                <label for="cartEmail">E-post for bekreftelse</label>
-                                <input type="email" id="cartEmail" placeholder="navn@eksempel.no">
-                                <button id="orderBtn" class="order-btn">Fullfør bestilling</button>
-                                <p id="orderStatus" class="order-status"></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="cart-empty" id="cartEmpty" style="display:none;">
+                <!-- TOM KURV -->
+                <div class="cart-empty" id="cartEmpty">
                     <div class="cart-empty-icon">
                         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
@@ -75,11 +54,30 @@
                     </div>
                     <h2>Handlekurven er tom</h2>
                     <p>Gå tilbake og legg til produkter du ønsker å bestille.</p>
-                    <a href="index.html#produkter" class="empty-btn">Se produkter</a>
+                    <a href="index.html#produkter" class="dark-btn">Se produkter</a>
+                </div>
+
+                <!-- PRODUKTER + OPPSUMMERING -->
+                <div class="cart-grid" id="cartGrid">
+                    <div class="cart-items" id="cartItemsList"></div>
+                    <div class="cart-summary">
+                        <div class="summary-card">
+                            <h3>Oppsummering</h3>
+                            <div id="summaryLines"></div>
+                            <div class="summary-total">
+                                <span>Totalt</span>
+                                <span id="summaryTotal">0 kr</span>
+                            </div>
+                            <label for="cartEmail">E-post for bekreftelse</label>
+                            <input type="email" id="cartEmail" placeholder="navn@eksempel.no">
+                            <button id="orderBtn" class="dark-btn">Fullfør bestilling</button>
+                            <p id="orderStatus" class="order-status"></p>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- BEKREFTELSESVISNING -->
+            <!-- BEKREFTELSE -->
             <div id="confirmView" style="display:none;">
                 <div class="confirm-wrap">
                     <div class="confirm-card">
@@ -90,9 +88,9 @@
                         </div>
                         <span class="section-tag">Bestilling mottatt</span>
                         <h1>Takk!</h1>
-                        <p id="confirmMsg">Bestillingen din er registrert. En bekreftelse er sendt til din e-post – sjekk søppelpost om du ikke finner den.</p>
+                        <p id="confirmMsg"></p>
                         <div class="confirm-details" id="confirmDetails"></div>
-                        <a href="index.html#produkter" class="order-btn" style="display:block;text-align:center;text-decoration:none;">Tilbake til butikken</a>
+                        <a href="index.html#produkter" class="dark-btn" style="display:block;text-align:center;">Tilbake til butikken</a>
                     </div>
                 </div>
             </div>
@@ -101,7 +99,6 @@
     </main>
 
     <div class="toast" id="toast"></div>
-
     <script type="module" src="./js/cart.js"></script>
 </body>
 </html>
