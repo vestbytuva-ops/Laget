@@ -296,7 +296,6 @@ function renderOrderList() {
                 </div>
                 <div class="order-right">
                     <span class="order-total">${order.totalt} kr</span>
-                    <button class="delete-btn order-delete-btn" data-order-delete="${order.id}" title="Slett">✕</button>
                 </div>
             </div>
             <div class="order-products">${produkter}</div>
