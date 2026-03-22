@@ -25,7 +25,8 @@ const categoryLabels = {
     blomster: "Blomster"
 };
 
-// HANDLEKURV – localStorage
+// ─── HANDLEKURV – localStorage ────────────────────────────────
+
 function getCart() {
     try { return JSON.parse(localStorage.getItem("laget_cart")) || []; }
     catch { return []; }
@@ -50,7 +51,8 @@ function removeItem(id) {
     renderCart();
 }
 
-// RENDER
+// ─── RENDER HANDLEKURV ────────────────────────────────────────
+
 function renderCart() {
     const cart = getCart();
     const listEl = document.getElementById("cartItemsList");
@@ -113,7 +115,34 @@ function renderCart() {
     summaryTotal.textContent = `${total} kr`;
 }
 
-// BESTILLING
+// ─── BEKREFTELSESVISNING ──────────────────────────────────────
+
+function showConfirmation(cart, email, ordreId) {
+    const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+    document.getElementById("cartView").style.display = "none";
+    document.getElementById("confirmView").style.display = "block";
+
+    document.getElementById("confirmMsg").textContent =
+        `Bestillingen din er registrert. En bekreftelse er sendt til ${email} – sjekk søppelpost om du ikke finner den.`;
+
+    document.getElementById("confirmDetails").innerHTML = `
+        <div class="confirm-order-id">Ordrenummer #${ordreId}</div>
+        ${cart.map(item => `
+            <div class="confirm-row">
+                <span>${item.name} × ${item.qty}</span>
+                <span>${item.price * item.qty} kr</span>
+            </div>
+        `).join("")}
+        <div class="confirm-row total">
+            <span>Totalt</span>
+            <span>${total} kr</span>
+        </div>
+    `;
+}
+
+// ─── BESTILLING ───────────────────────────────────────────────
+
 document.getElementById("orderBtn").addEventListener("click", async () => {
     const cart = getCart();
     const emailInput = document.getElementById("cartEmail");
@@ -143,14 +172,12 @@ document.getElementById("orderBtn").addEventListener("click", async () => {
     ).join("\n");
 
     try {
-        // Oppdater lager i Firestore for hvert produkt
         await Promise.all(cart.map(item =>
             updateDoc(doc(db, "products", item.id), {
                 stock: increment(-item.qty)
             })
         ));
 
-        // Send én samle-epost
         await window.emailjs.send("service_q00gteb", "template_bnzv2ok", {
             to_email:     email,
             product_name: produktliste,
@@ -159,19 +186,9 @@ document.getElementById("orderBtn").addEventListener("click", async () => {
             order_id:     ordreId
         });
 
-        // Tøm handlekurven
+        const confirmedCart = [...cart];
         saveCart([]);
-
-        statusEl.textContent = "Takk! Bestillingsbekreftelse er sendt til din e-post. Sjekk spam hvis du ikke finner den.";
-        statusEl.style.color = "#517033";
-        statusEl.style.display = "block";
-
-        setTimeout(() => {
-            renderCart();
-            orderBtn.disabled = false;
-            orderBtn.textContent = "Fullfør bestilling";
-            statusEl.style.display = "none";
-        }, 4000);
+        showConfirmation(confirmedCart, email, ordreId);
 
     } catch (error) {
         console.error("Bestillingsfeil:", error);
@@ -183,13 +200,16 @@ document.getElementById("orderBtn").addEventListener("click", async () => {
     }
 });
 
-// TOAST
+// ─── TOAST ────────────────────────────────────────────────────
+
 function showToast(msg) {
     const t = document.getElementById("toast");
+    if (!t) return;
     t.textContent = msg;
     t.classList.add("show");
     setTimeout(() => t.classList.remove("show"), 3000);
 }
 
-// INIT
+// ─── INIT ─────────────────────────────────────────────────────
+
 renderCart();
