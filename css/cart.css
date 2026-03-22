@@ -147,9 +147,19 @@ header {
 /* ===== LAYOUT ===== */
 .cart-layout {
     display: grid;
-    grid-template-columns: 1fr 380px;
+    grid-template-columns: 1fr 360px;
     gap: 28px;
     align-items: start;
+}
+
+@media (max-width: 860px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-summary-card {
+        position: static;
+    }
 }
 
 /* ===== CART ITEMS ===== */
@@ -614,20 +624,6 @@ header {
 }
 
 /* ===== RESPONSIV ===== */
-@media (max-width: 1000px) {
-    .cart-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .cart-summary-card {
-        position: static;
-    }
-
-    .cart-summary-col {
-        order: 2;
-    }
-}
-
 @media (max-width: 600px) {
     .cart-container {
         padding: 32px 16px 60px;
