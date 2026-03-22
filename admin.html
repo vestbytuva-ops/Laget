@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,25 +17,21 @@
     <div id="loginPage">
         <div class="login-card">
             <div class="login-logo">
-                <div>
-                    <span class="logo-text">LAGET</span>
-                </div>
+                <span class="logo-text">LAGET</span>
             </div>
-            <h2>Logg inn</h2>
-            <p class="login-sub">Kun for admin</p>
+            <h2>Sign in</h2>
+            <p class="login-sub">Admin only</p>
             <div class="login-error" id="loginError"></div>
             <div class="field">
-                <label for="loginEmail">E-post</label>
+                <label for="loginEmail">Email</label>
                 <input type="email" id="loginEmail" placeholder="laget.noreply@gmail.com" autocomplete="email">
             </div>
             <div class="field">
-                <label for="loginPassword">Passord</label>
-                <input type="password" id="loginPassword" placeholder="Passord" autocomplete="current-password">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password">
             </div>
-            <button class="login-submit-button" id="loginBtn">Logg inn</button>
-            <p class="login-back">
-                <a href="./index.html">Tilbake til nettsiden</a>
-            </p>
+            <button class="login-submit-button" id="loginBtn">Sign in</button>
+            <p class="login-back"><a href="./index.html">Back to website</a></p>
         </div>
     </div>
 
@@ -44,111 +40,139 @@
         <nav class="admin-navbar">
             <div class="admin-nav-inner">
                 <div class="admin-nav-logo">
-                    <div>
-                        <span class="logo-text">LAGET</span>
-                    </div>
+                    <span class="logo-text">LAGET</span>
                     <span class="admin-badge">Admin</span>
                 </div>
                 <div class="admin-nav-right">
-                    <a href="./index.html" class="back-link">Til nettsiden</a>
+                    <a href="./index.html" class="back-link">To website</a>
                     <span class="admin-user-email" id="adminUserEmail"></span>
-                    <button class="admin-logout-button" id="logoutBtn">Logg ut</button>
+                    <button class="admin-logout-button" id="logoutBtn">Sign out</button>
                 </div>
             </div>
         </nav>
 
         <main class="admin-main">
 
+            <!-- STATISTIKK -->
             <div class="stats-row" id="statsRow">
                 <div class="stat-card">
                     <div class="stat-num" id="statTotal">0</div>
-                    <div class="stat-label">Produkter totalt</div>
+                    <div class="stat-label">Total products</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-num" id="statInStock">0</div>
-                    <div class="stat-label">Totalt på lager</div>
+                    <div class="stat-label">Total in stock</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-num" id="statOutOfStock">0</div>
-                    <div class="stat-label">Utsolgt</div>
+                    <div class="stat-label">Out of stock</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-num" id="statOrders">0</div>
+                    <div class="stat-label">Total orders</div>
                 </div>
             </div>
 
+            <!-- PRODUKTER -->
             <div class="admin-grid">
-
                 <div class="card" id="formCard">
                     <div class="card-header">
-                        <h3 id="formTitle">Legg til produkt</h3>
-                        <button class="form-reset-button" id="resetFormBtn" style="display:none;">Nullstill</button>
+                        <h3 id="formTitle">Add product</h3>
+                        <button class="form-reset-button" id="resetFormBtn" style="display:none;">Reset</button>
                     </div>
                     <div class="card-body">
                         <div class="field">
-                            <label for="adminName">Produktnavn *</label>
-                            <input type="text" id="adminName" placeholder="Navn på produkt">
+                            <label for="adminName">Product name *</label>
+                            <input type="text" id="adminName" placeholder="Product name">
                         </div>
                         <div class="field">
-                            <label for="adminCategory">Kategori *</label>
+                            <label for="adminCategory">Category *</label>
                             <select id="adminCategory">
-                                <option value="sesong">Sesong</option>
-                                <option value="aksessoarer">Aksessoarer</option>
-                                <option value="interior">Interiør</option>
-                                <option value="blomster">Blomster</option>
+                                <option value="sesong">Season</option>
+                                <option value="aksessoarer">Accessories</option>
+                                <option value="interior">Interior</option>
+                                <option value="blomster">Flowers</option>
                             </select>
                         </div>
                         <div class="form-row">
                             <div class="field">
-                                <label for="adminPrice">Pris (kr) *</label>
+                                <label for="adminPrice">Price (kr) *</label>
                                 <input type="number" id="adminPrice" placeholder="149" min="0">
                             </div>
                             <div class="field">
-                                <label for="adminStock">Antall på lager *</label>
+                                <label for="adminStock">Stock quantity *</label>
                                 <input type="number" id="adminStock" placeholder="10" min="0" oninput="if(this.value<0)this.value=0">
                             </div>
                         </div>
                         <div class="field">
-                            <label for="adminDescription">Beskrivelse</label>
-                            <textarea id="adminDescription" placeholder="Kort beskrivelse av produktet..."></textarea>
+                            <label for="adminDescription">Description</label>
+                            <textarea id="adminDescription" placeholder="Short description..."></textarea>
                         </div>
                         <div class="field">
-                            <label for="adminImageUrl">Produktbilde (URL)</label>
-                            <input type="url" id="adminImageUrl" placeholder="https://eksempel.com/bilde.jpg">
+                            <label for="adminImageUrl">Product image (URL)</label>
+                            <input type="url" id="adminImageUrl" placeholder="https://example.com/image.jpg">
+                            <p class="field-hint">Paste a direct link to the image.</p>
                         </div>
                         <div class="form-actions">
-                            <button class="form-save-button" id="adminSave">Lagre produkt</button>
-                            <button class="form-cancel-button" id="adminCancel">Avbryt</button>
+                            <button class="form-save-button" id="adminSave">Save product</button>
+                            <button class="form-cancel-button" id="adminCancel">Cancel</button>
                         </div>
                     </div>
                 </div>
 
                 <div class="card">
                     <div class="card-header">
-                        <h3>Alle produkter</h3>
+                        <h3>All products</h3>
                     </div>
                     <div class="card-body product-list-body">
                         <div id="adminProductList"></div>
                     </div>
                 </div>
-
             </div>
 
+            <!-- ORDRER -->
+            <div class="orders-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Orders</h3>
+                        <div class="order-filter-tabs" id="orderFilterTabs">
+                            <button class="order-filter-btn active" data-filter="all">All</button>
+                            <button class="order-filter-btn" data-filter="ny">New</button>
+                            <button class="order-filter-btn" data-filter="behandles">Processing</button>
+                            <button class="order-filter-btn" data-filter="sendt">Sent</button>
+                            <button class="order-filter-btn" data-filter="fullfort">Completed</button>
+                        </div>
+                    </div>
+                    <div class="card-body orders-body">
+                        <div id="orderList"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GALLERI -->
             <div class="gallery-admin-section">
                 <div class="card">
                     <div class="card-header">
-                        <h3>Galleri</h3>
-                        <button class="gallery-add-button" id="galleryAddBtn">+ Legg til bilde</button>
+                        <h3>Gallery</h3>
+                        <button class="gallery-add-button" id="galleryAddBtn">+ Add image</button>
                     </div>
                     <div class="card-body gallery-upload-form" id="galleryUploadForm" style="display:none;">
                         <div class="field">
-                            <label for="galleryImageUrl">Bilde-URL *</label>
-                            <input type="url" id="galleryImageUrl" placeholder="https://eksempel.com/bilde.jpg">
+                            <label for="galleryImageUrl">Image URL *</label>
+                            <input type="url" id="galleryImageUrl" placeholder="https://example.com/image.jpg">
+                            <p class="field-hint">
+                                Paste a direct link to the image. Tip: upload to
+                                <a href="https://imgur.com" target="_blank">Imgur</a>
+                                for free image hosting.
+                            </p>
                         </div>
                         <div class="field">
-                            <label for="galleryCaption">Bildetekst (valgfritt)</label>
-                            <input type="text" id="galleryCaption" placeholder="F.eks. Vårens nye kolleksjon">
+                            <label for="galleryCaption">Caption (optional)</label>
+                            <input type="text" id="galleryCaption" placeholder="E.g. Spring collection">
                         </div>
                         <div class="form-actions">
-                            <button class="form-save-button" id="gallerySaveBtn">Lagre bilde</button>
-                            <button class="form-cancel-button" id="galleryCancelBtn">Avbryt</button>
+                            <button class="form-save-button" id="gallerySaveBtn">Save image</button>
+                            <button class="form-cancel-button" id="galleryCancelBtn">Cancel</button>
                         </div>
                     </div>
                     <div class="card-body gallery-list-body">
@@ -161,7 +185,6 @@
     </div>
 
     <div class="toast" id="toast"></div>
-
     <script type="module" src="./js/admin.js"></script>
 </body>
 </html>

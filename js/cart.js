@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
-    getFirestore, doc, updateDoc, increment
+    getFirestore, doc, updateDoc, increment, addDoc, collection
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -46,12 +46,12 @@ function removeItem(id) {
 }
 
 function renderCart() {
-    const cart = getCart();
-    const emptyEl  = document.getElementById("cartEmpty");
-    const gridEl   = document.getElementById("cartGrid");
-    const listEl   = document.getElementById("cartItemsList");
-    const linesEl  = document.getElementById("summaryLines");
-    const totalEl  = document.getElementById("summaryTotal");
+    const cart    = getCart();
+    const emptyEl = document.getElementById("cartEmpty");
+    const gridEl  = document.getElementById("cartGrid");
+    const listEl  = document.getElementById("cartItemsList");
+    const linesEl = document.getElementById("summaryLines");
+    const totalEl = document.getElementById("summaryTotal");
 
     if (cart.length === 0) {
         emptyEl.style.display = "block";
@@ -121,10 +121,10 @@ function showConfirmation(cart, email, ordreId) {
 }
 
 document.getElementById("orderBtn").addEventListener("click", async () => {
-    const cart    = getCart();
-    const email   = document.getElementById("cartEmail").value.trim();
+    const cart     = getCart();
+    const email    = document.getElementById("cartEmail").value.trim();
     const statusEl = document.getElementById("orderStatus");
-    const btn     = document.getElementById("orderBtn");
+    const btn      = document.getElementById("orderBtn");
 
     if (!email || !email.includes("@")) {
         statusEl.textContent = "Skriv inn en gyldig e-post.";
@@ -139,13 +139,35 @@ document.getElementById("orderBtn").addEventListener("click", async () => {
     statusEl.style.display = "none";
 
     const ordreId = Date.now().toString().slice(-6);
-    const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+    const total   = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+    const dato    = new Date();
 
     try {
+        // Reduser lager
         await Promise.all(cart.map(i =>
             updateDoc(doc(db, "products", i.id), { stock: increment(-i.qty) })
         ));
 
+        // Lagre ordre i Firestore
+        await addDoc(collection(db, "orders"), {
+            ordreId,
+            email,
+            produkter: cart.map(i => ({
+                id:     i.id,
+                navn:   i.name,
+                antall: i.qty,
+                pris:   i.price * i.qty
+            })),
+            totalt: total,
+            status: "ny",
+            dato:   dato.toISOString(),
+            datoVist: dato.toLocaleDateString("no-NO", {
+                day: "numeric", month: "long", year: "numeric",
+                hour: "2-digit", minute: "2-digit"
+            })
+        });
+
+        // Send e-post
         await window.emailjs.send("service_q00gteb", "template_bnzv2ok", {
             to_email:     email,
             product_name: cart.map(i => `${i.name} × ${i.qty} — ${i.price * i.qty} kr`).join("\n"),
