@@ -170,7 +170,7 @@ header {
 .cart-items-col {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
 }
 
 .cart-item {

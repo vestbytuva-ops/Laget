@@ -176,15 +176,22 @@ function openModal(id) {
         }
     }
 
+    const scrollY = window.scrollY;
+    document.body.style.top = `-${scrollY}px`;
+    document.body.classList.add("modal-open");
+
     const overlay = document.getElementById("modalOverlay");
     if (overlay) overlay.classList.add("open");
-    document.body.classList.add("modal-open");
 }
 
 function closeModal() {
+    const scrollY = parseInt(document.body.style.top || "0") * -1;
+    document.body.classList.remove("modal-open");
+    document.body.style.top = "";
+    window.scrollTo(0, scrollY);
+
     const overlay = document.getElementById("modalOverlay");
     if (overlay) overlay.classList.remove("open");
-    document.body.classList.remove("modal-open");
 }
 
 document.getElementById("modalClose")?.addEventListener("click", closeModal);
