@@ -111,6 +111,7 @@ function showConfirmation(cart, email, ordreId) {
     const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
     document.getElementById("cartView").style.display = "none";
     document.getElementById("confirmView").style.display = "block";
+    document.body.style.overflow = "hidden";
     document.getElementById("confirmMsg").textContent =
         `Bestillingen din er registrert. En bekreftelse er sendt til ${email} – sjekk søppelpost om du ikke finner den.`;
     document.getElementById("confirmDetails").innerHTML =

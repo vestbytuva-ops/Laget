@@ -422,10 +422,27 @@ main {
 }
 
 /* ===== BEKREFTELSE ===== */
-.confirm-wrap {
+.confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--light-beige);
+    z-index: 9000;
     display: flex;
+    align-items: center;
     justify-content: center;
-    padding: 40px 0;
+    padding: 24px;
+    overflow-y: auto;
+    animation: fadeInOverlay 0.4s ease;
+}
+
+@keyframes fadeInOverlay {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
 .confirm-card {
@@ -440,6 +457,19 @@ main {
     flex-direction: column;
     gap: 14px;
     align-items: center;
+    animation: slideUpCard 0.4s ease;
+}
+
+@keyframes slideUpCard {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .check-circle {
