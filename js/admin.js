@@ -21,6 +21,8 @@ const auth = getAuth(app);
 
 let products = [];
 let editingId = null;
+let visibleCount = 5;
+const PAGE_SIZE = 5;
 
 const categoryLabels = {
     sesong: "Sesong",
@@ -146,10 +148,7 @@ function resetForm() {
     document.getElementById("adminDescription").value = "";
     document.getElementById("adminImageUrl").value = "";
     document.getElementById("formTitle").textContent = "Legg til produkt";
-
-    const resetBtn = document.getElementById("resetFormBtn");
-    resetBtn.style.display = "none";
-
+    document.getElementById("resetFormBtn").style.display = "none";
     document.querySelectorAll(".product-list-item").forEach(i => i.classList.remove("editing"));
 }
 
@@ -176,7 +175,10 @@ function renderProductList() {
         return;
     }
 
-    list.innerHTML = products.map(p => {
+    const visible = products.slice(0, visibleCount);
+    const remaining = products.length - visibleCount;
+
+    list.innerHTML = visible.map(p => {
         const stock = getStockStatus(p.stock);
         const thumb = p.imageUrl
             ? `<img src="${p.imageUrl}" alt="${p.name}">`
@@ -196,6 +198,16 @@ function renderProductList() {
             <button class="delete-btn" data-delete="${p.id}" title="Slett">✕</button>
         </div>`;
     }).join("");
+
+    if (remaining > 0) {
+        list.innerHTML += `<button class="show-more-btn" id="showMoreBtn">
+            + Vis ${Math.min(remaining, PAGE_SIZE)} flere (${remaining} gjenstår)
+        </button>`;
+        document.getElementById("showMoreBtn").addEventListener("click", () => {
+            visibleCount += PAGE_SIZE;
+            renderProductList();
+        });
+    }
 
     list.querySelectorAll(".product-list-item").forEach(item => {
         item.addEventListener("click", e => {
@@ -294,7 +306,7 @@ function renderGalleryList(images) {
             <div class="product-thumb"><img src="${img.imageUrl}" alt="${img.caption || ''}"></div>
             <div class="product-info">
                 <h4>${img.caption || '(Ingen bildetekst)'}</h4>
-                <span style="font-size:0.75rem;color:#5a5455;">${img.imageUrl.startsWith("data:") ? "Lagret bilde (base64)" : img.imageUrl.length > 60 ? img.imageUrl.slice(0, 60) + "..." : img.imageUrl}</span>
+                <span>${img.imageUrl.startsWith("data:") ? "Lagret bilde (base64)" : img.imageUrl.length > 50 ? img.imageUrl.slice(0, 50) + "..." : img.imageUrl}</span>
             </div>
             <button class="delete-btn" data-gallery-delete="${img.id}" title="Slett">✕</button>
         </div>
@@ -309,6 +321,7 @@ function renderGalleryList(images) {
         });
     });
 }
+
 
 function showToast(msg) {
     const t = document.getElementById("toast");
