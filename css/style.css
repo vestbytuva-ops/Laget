@@ -132,6 +132,8 @@ header.scrolled {
 .nav-links {
     display: flex;
     gap: 36px;
+    margin-left: auto;
+    margin-right: 8px;
 }
 
 .nav-links a {
@@ -506,19 +508,6 @@ header.scrolled {
     animation: modalIn 0.3s ease;
 }
 
-.modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(35, 31, 32, 0.55);
-    backdrop-filter: blur(6px);
-    z-index: 3000;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    overflow: hidden;
-}
-
 @keyframes modalIn {
     from {
         opacity: 0;
@@ -859,6 +848,8 @@ header.scrolled {
 .footer {
     background: var(--dark);
     color: rgba(255, 255, 255, 0.7);
+    padding: 0;
+    margin: 0;
 }
 
 .footer-map {
