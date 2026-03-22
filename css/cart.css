@@ -255,11 +255,10 @@ main {
 .cart-item-right {
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
+    align-items: center;
     gap: 8px;
     flex-shrink: 0;
 }
-
 .qty-controls {
     display: flex;
     align-items: center;

@@ -27,8 +27,8 @@ let orderFilter   = "all";
 const PAGE_SIZE   = 5;
 
 const categoryLabels = {
-    sesong: "Season", aksessoarer: "Accessories",
-    interior: "Interior", blomster: "Flowers"
+    sesong: "Sesong", aksessoarer: "Aksessoarer",
+    interior: "Interiør", blomster: "Blomster"
 };
 
 const statusLabels = {
@@ -59,14 +59,14 @@ document.getElementById("loginBtn").addEventListener("click", async () => {
     const btn      = document.getElementById("loginBtn");
 
     errorEl.classList.remove("show");
-    btn.textContent = "Signing in...";
+    btn.textContent = "Logger inn...";
     btn.disabled = true;
 
     try {
         await signInWithEmailAndPassword(auth, email, password);
     } catch (err) {
-        let msg = "Incorrect email or password.";
-        if (err.code === "auth/too-many-requests") msg = "Too many attempts. Try again later.";
+        let msg = "Feil e-post eller passord.";
+        if (err.code === "auth/too-many-requests") msg = "For mange forsøk. Prøv igjen senere.";
         errorEl.textContent = msg;
         errorEl.classList.add("show");
     } finally {
@@ -118,22 +118,22 @@ document.getElementById("adminSave").addEventListener("click", async () => {
     const desc     = document.getElementById("adminDescription").value.trim();
     const imageUrl = document.getElementById("adminImageUrl").value.trim();
 
-    if (!name || isNaN(price) || isNaN(stock)) { showToast("Fill in all required fields (*)"); return; }
+    if (!name || isNaN(price) || isNaN(stock)) { showToast("Fyll ut alle obligatoriske felt (*)"); return; }
 
     const btn = document.getElementById("adminSave");
-    btn.textContent = "Saving...";
+    btn.textContent = "Lagrer...";
     btn.disabled = true;
 
     if (editingId) {
         await updateDoc(doc(db, "products", editingId), { name, category, price, stock, description: desc, imageUrl });
-        showToast("Product updated!");
+        showToast("Produkt oppdatert!");
     } else {
         await addDoc(collection(db, "products"), { name, category, price, stock, description: desc, imageUrl });
-        showToast("Product added!");
+        showToast("Produkt lagt til!");
     }
 
     resetForm();
-    btn.textContent = "Save product";
+    btn.textContent = "Lagre produkt";
     btn.disabled = false;
 });
 
@@ -146,7 +146,7 @@ function resetForm() {
         document.getElementById(id).value = "";
     });
     document.getElementById("adminCategory").value = "sesong";
-    document.getElementById("formTitle").textContent = "Add product";
+    document.getElementById("formTitle").textContent = "Legg til produkt";
     document.getElementById("resetFormBtn").style.display = "none";
     document.querySelectorAll(".product-list-item").forEach(i => i.classList.remove("editing"));
 }
@@ -154,15 +154,15 @@ function resetForm() {
 // ─── PRODUKTLISTE ─────────────────────────────────────────────
 
 function getStockStatus(stock) {
-    if (stock <= 0) return { label: "Out of stock", cls: "out-of-stock" };
-    if (stock <= 4) return { label: "Low stock",    cls: "low-stock" };
-    return { label: "In stock", cls: "in-stock" };
+    if (stock <= 0) return { label: "Utsolgt", cls: "out-of-stock" };
+    if (stock <= 4) return { label: "Få igjen",    cls: "low-stock" };
+    return { label: "På lager", cls: "in-stock" };
 }
 
 function renderProductList() {
     const list = document.getElementById("adminProductList");
     if (products.length === 0) {
-        list.innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>No products yet.</div>`;
+        list.innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Ingen produkter ennå. Legg til ditt første!</div>`;
         return;
     }
 
@@ -176,14 +176,14 @@ function renderProductList() {
             : `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b0a79b" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
         return `<div class="product-list-item" data-id="${p.id}">
             <div class="product-thumb">${thumb}</div>
-            <div class="product-info"><h4>${p.name}</h4><span>${categoryLabels[p.category] || p.category} · ${p.price} kr · Stock: ${p.stock}</span></div>
+            <div class="product-info"><h4>${p.name}</h4><span>${categoryLabels[p.category] || p.category} · ${p.price} kr · Lager: ${p.stock}</span></div>
             <span class="stock-badge ${stock.cls}">${stock.label}</span>
             <button class="delete-btn" data-delete="${p.id}" title="Delete">✕</button>
         </div>`;
     }).join("");
 
     if (remaining > 0) {
-        list.innerHTML += `<button class="show-more-btn" id="showMoreBtn">+ Show ${Math.min(remaining, PAGE_SIZE)} more (${remaining} left)</button>`;
+        list.innerHTML += `<button class="show-more-btn" id="showMoreBtn">+ + Vis ${Math.min(remaining, PAGE_SIZE)} flere (${remaining} gjenstår)</button>`;
         document.getElementById("showMoreBtn").addEventListener("click", () => { visibleCount += PAGE_SIZE; renderProductList(); });
     }
 
@@ -194,9 +194,9 @@ function renderProductList() {
     list.querySelectorAll(".delete-btn").forEach(btn => {
         btn.addEventListener("click", async e => {
             e.stopPropagation();
-            if (confirm("Delete this product?")) {
+            if (confirm("Er du sikker på at du vil slette dette produktet?")) {
                 await deleteDoc(doc(db, "products", btn.dataset.delete));
-                showToast("Product deleted.");
+                showToast("Produkt slettet.");
                 if (editingId === btn.dataset.delete) resetForm();
             }
         });
@@ -207,7 +207,7 @@ function editProduct(id) {
     const p = products.find(x => x.id === id);
     if (!p) return;
     editingId = id;
-    document.getElementById("formTitle").textContent = "Edit product";
+    document.getElementById("formTitle").textContent = "Rediger produkt";
     document.getElementById("resetFormBtn").style.display = "inline-flex";
     document.getElementById("adminName").value        = p.name;
     document.getElementById("adminCategory").value    = p.category;
@@ -238,7 +238,7 @@ function renderOrderList() {
         : allOrders.filter(o => o.status === orderFilter);
 
     if (filtered.length === 0) {
-        list.innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>No orders yet.</div>`;
+        list.innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>Ingen ordrer ennå.</div>`;
         return;
     }
 
@@ -264,10 +264,10 @@ function renderOrderList() {
             <div class="order-actions">
                 <label class="order-status-label">Status:</label>
                 <select class="order-status-select" data-id="${order.id}">
-                    <option value="ny"        ${order.status === "ny"        ? "selected" : ""}>New</option>
-                    <option value="behandles" ${order.status === "behandles" ? "selected" : ""}>Processing</option>
-                    <option value="sendt"     ${order.status === "sendt"     ? "selected" : ""}>Sent</option>
-                    <option value="fullfort"  ${order.status === "fullfort"  ? "selected" : ""}>Completed</option>
+                    <option value="ny"        ${order.status === "ny"        ? "selected" : ""}>Ny</option>
+                    <option value="behandles" ${order.status === "behandles" ? "selected" : ""}>Behandles</option>
+                    <option value="sendt"     ${order.status === "sendt"     ? "selected" : ""}>Sendt</option>
+                    <option value="fullfort"  ${order.status === "fullfort"  ? "selected" : ""}>Fullført</option>
                 </select>
                 <button class="delete-btn order-delete-btn" data-order-delete="${order.id}" title="Delete">✕</button>
             </div>
@@ -277,15 +277,15 @@ function renderOrderList() {
     list.querySelectorAll(".order-status-select").forEach(sel => {
         sel.addEventListener("change", async () => {
             await updateDoc(doc(db, "orders", sel.dataset.id), { status: sel.value });
-            showToast("Status updated!");
+            showToast("Status oppdatert!");
         });
     });
 
     list.querySelectorAll(".order-delete-btn").forEach(btn => {
         btn.addEventListener("click", async () => {
-            if (confirm("Delete this order?")) {
+            if (confirm("Er du sikker på at du vil slette denne ordren?")) {
                 await deleteDoc(doc(db, "orders", btn.dataset.orderDelete));
-                showToast("Order deleted.");
+                showToast("Ordre slettet.");
             }
         });
     });
@@ -305,10 +305,10 @@ document.getElementById("galleryCancelBtn").addEventListener("click", () => {
 
 document.getElementById("gallerySaveBtn").addEventListener("click", async () => {
     const url = document.getElementById("galleryImageUrl").value.trim();
-    if (!url) { showToast("Paste an image URL first."); return; }
+    if (!url) { showToast("Lim inn en bilde-URL først."); return; }
     const caption = document.getElementById("galleryCaption").value.trim();
     await addDoc(collection(db, "gallery"), { imageUrl: url, caption, order: Date.now() });
-    showToast("Image added to gallery!");
+    showToast("Bilde lagt til i galleriet!");
     document.getElementById("galleryUploadForm").style.display = "none";
     resetGalleryForm();
 });
@@ -326,15 +326,15 @@ onSnapshot(collection(db, "gallery"), snapshot => {
 function renderGalleryList(images) {
     const list = document.getElementById("galleryList");
     if (images.length === 0) {
-        list.innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>No gallery images yet.</div>`;
+        list.innerHTML = `<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Ingen galleri-bilder ennå.</div>`;
         return;
     }
     list.innerHTML = images.map(img => `
         <div class="product-list-item" style="cursor:default;">
             <div class="product-thumb"><img src="${img.imageUrl}" alt="${img.caption || ""}"></div>
             <div class="product-info">
-                <h4>${img.caption || "(No caption)"}</h4>
-                <span>${img.imageUrl.startsWith("data:") ? "Stored image (base64)" : img.imageUrl.length > 50 ? img.imageUrl.slice(0, 50) + "..." : img.imageUrl}</span>
+                <h4>${img.caption || "(Ingen bildetekst)"}</h4>
+                <span>${img.imageUrl.startsWith("data:") ? "Lagret bilde (base64)" : img.imageUrl.length > 50 ? img.imageUrl.slice(0, 50) + "..." : img.imageUrl}</span>
             </div>
             <button class="delete-btn" data-gallery-delete="${img.id}" title="Delete">✕</button>
         </div>
@@ -342,9 +342,9 @@ function renderGalleryList(images) {
 
     list.querySelectorAll("[data-gallery-delete]").forEach(btn => {
         btn.addEventListener("click", async () => {
-            if (confirm("Delete this image?")) {
+            if (confirm("Slett dette bildet?")) {
                 await deleteDoc(doc(db, "gallery", btn.dataset.galleryDelete));
-                showToast("Image deleted.");
+                showToast("Bilde slettet.");
             }
         });
     });
