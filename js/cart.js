@@ -62,12 +62,12 @@ function renderCart() {
     const summaryTotal = document.getElementById("summaryTotal");
 
     if (cart.length === 0) {
-        layoutEl.style.display = "none";
+        layoutEl.classList.remove("cart-layout--visible");
         emptyEl.style.display = "block";
         return;
     }
 
-    layoutEl.style.display = "grid";
+    layoutEl.classList.add("cart-layout--visible");
     emptyEl.style.display = "none";
 
     listEl.innerHTML = cart.map(item => `
@@ -124,7 +124,7 @@ function showConfirmation(cart, email, ordreId) {
     document.getElementById("confirmView").style.display = "block";
 
     document.getElementById("confirmMsg").textContent =
-        `Bestillingen din er registrert. En bekreftelse er sendt til ${email} – sjekk søppelpost om du ikke finner den.`;
+        `Bestillingen din er registrert. En bekreftelse er sendt til ${email} – sjekk søppelpost eller spam om du ikke finner den.`;
 
     document.getElementById("confirmDetails").innerHTML = `
         <div class="confirm-order-id">Ordrenummer #${ordreId}</div>
@@ -200,7 +200,6 @@ document.getElementById("orderBtn").addEventListener("click", async () => {
     }
 });
 
-// ─── TOAST ────────────────────────────────────────────────────
 
 function showToast(msg) {
     const t = document.getElementById("toast");
@@ -210,6 +209,5 @@ function showToast(msg) {
     setTimeout(() => t.classList.remove("show"), 3000);
 }
 
-// ─── INIT ─────────────────────────────────────────────────────
 
 renderCart();

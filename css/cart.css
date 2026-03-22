@@ -146,6 +146,10 @@ header {
 
 /* ===== LAYOUT ===== */
 .cart-layout {
+    display: none;
+}
+
+.cart-layout--visible {
     display: grid;
     grid-template-columns: 1fr 360px;
     gap: 28px;
@@ -153,7 +157,7 @@ header {
 }
 
 @media (max-width: 860px) {
-    .cart-layout {
+    .cart-layout--visible {
         grid-template-columns: 1fr;
     }
 
