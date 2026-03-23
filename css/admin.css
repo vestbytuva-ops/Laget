@@ -58,7 +58,7 @@ img {
     display: block;
 }
 
-/* ===== INNLOGGING ===== */
+/* logge inn */
 #loginPage {
     min-height: 100vh;
     display: flex;
@@ -674,7 +674,6 @@ img {
     transform: translateX(-50%) translateY(0);
 }
 
-/* ===== RESPONSIV ===== */
 @media (max-width: 900px) {
     .admin-grid {
         grid-template-columns: 1fr;
