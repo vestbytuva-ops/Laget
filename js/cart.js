@@ -1,9 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
-    getFirestore,
-    doc,
-    updateDoc,
-    increment
+    getFirestore, doc, updateDoc, increment, addDoc, collection
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -25,7 +22,6 @@ const categoryLabels = {
     blomster: "Blomster"
 };
 
-// HANDLEKURV – localStorage
 function getCart() {
     try { return JSON.parse(localStorage.getItem("laget_cart")) || []; }
     catch { return []; }
@@ -45,31 +41,29 @@ function updateQty(id, delta) {
 }
 
 function removeItem(id) {
-    const cart = getCart().filter(i => i.id !== id);
-    saveCart(cart);
+    saveCart(getCart().filter(i => i.id !== id));
     renderCart();
 }
 
-// RENDER
 function renderCart() {
-    const cart = getCart();
-    const listEl = document.getElementById("cartItemsList");
+    const cart    = getCart();
     const emptyEl = document.getElementById("cartEmpty");
-    const layoutEl = document.getElementById("cartLayout");
-    const summaryLines = document.getElementById("summaryLines");
-    const summaryTotal = document.getElementById("summaryTotal");
+    const gridEl  = document.getElementById("cartGrid");
+    const listEl  = document.getElementById("cartItemsList");
+    const linesEl = document.getElementById("summaryLines");
+    const totalEl = document.getElementById("summaryTotal");
 
     if (cart.length === 0) {
-        layoutEl.style.display = "none";
         emptyEl.style.display = "block";
+        gridEl.style.display  = "none";
         return;
     }
 
-    layoutEl.style.display = "grid";
     emptyEl.style.display = "none";
+    gridEl.style.display  = "grid";
 
     listEl.innerHTML = cart.map(item => `
-        <div class="cart-item" data-id="${item.id}">
+        <div class="cart-item">
             <div class="cart-item-img">
                 ${item.imageUrl
                     ? `<img src="${item.imageUrl}" alt="${item.name}">`
@@ -77,7 +71,7 @@ function renderCart() {
                 }
             </div>
             <div class="cart-item-info">
-                <div class="cart-item-category">${categoryLabels[item.category] || item.category}</div>
+                <div class="cart-item-cat">${categoryLabels[item.category] || item.category}</div>
                 <div class="cart-item-name">${item.name}</div>
                 <div class="cart-item-price">${item.price * item.qty} kr</div>
             </div>
@@ -93,34 +87,44 @@ function renderCart() {
     `).join("");
 
     listEl.querySelectorAll(".qty-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-            updateQty(btn.dataset.id, btn.dataset.action === "plus" ? 1 : -1);
-        });
+        btn.addEventListener("click", () =>
+            updateQty(btn.dataset.id, btn.dataset.action === "plus" ? 1 : -1)
+        );
     });
 
     listEl.querySelectorAll(".remove-btn").forEach(btn => {
         btn.addEventListener("click", () => removeItem(btn.dataset.remove));
     });
 
-    summaryLines.innerHTML = cart.map(item => `
+    linesEl.innerHTML = cart.map(item => `
         <div class="summary-line">
-            <span class="summary-line-name">${item.name} × ${item.qty}</span>
-            <span class="summary-line-price">${item.price * item.qty} kr</span>
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:160px;">${item.name} × ${item.qty}</span>
+            <span>${item.price * item.qty} kr</span>
         </div>
-    `).join("");
+    `).join("") + '<hr class="summary-divider">';
 
-    const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    summaryTotal.textContent = `${total} kr`;
+    const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+    totalEl.textContent = `${total} kr`;
 }
 
-// BESTILLING
-document.getElementById("orderBtn").addEventListener("click", async () => {
-    const cart = getCart();
-    const emailInput = document.getElementById("cartEmail");
-    const statusEl = document.getElementById("orderStatus");
-    const orderBtn = document.getElementById("orderBtn");
+function showConfirmation(cart, email, ordreId) {
+    const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+    document.getElementById("cartView").style.display = "none";
+    document.getElementById("confirmView").style.display = "block";
+    document.body.style.overflow = "hidden";
+    document.getElementById("confirmMsg").textContent =
+        `Bestillingen din er registrert. En bekreftelse er sendt til ${email} – sjekk søppelpost om du ikke finner den.`;
+    document.getElementById("confirmDetails").innerHTML =
+        `<div class="confirm-order-id">Ordrenummer #${ordreId}</div>` +
+        cart.map(i => `<div class="confirm-row"><span>${i.name} × ${i.qty}</span><span>${i.price * i.qty} kr</span></div>`).join("") +
+        `<div class="confirm-row total"><span>Totalt</span><span>${total} kr</span></div>`;
+}
 
-    const email = emailInput.value.trim();
+document.getElementById("orderBtn").addEventListener("click", async () => {
+    const cart     = getCart();
+    const email    = document.getElementById("cartEmail").value.trim();
+    const statusEl = document.getElementById("orderStatus");
+    const btn      = document.getElementById("orderBtn");
 
     if (!email || !email.includes("@")) {
         statusEl.textContent = "Skriv inn en gyldig e-post.";
@@ -128,68 +132,70 @@ document.getElementById("orderBtn").addEventListener("click", async () => {
         statusEl.style.display = "block";
         return;
     }
-
     if (cart.length === 0) return;
 
-    orderBtn.disabled = true;
-    orderBtn.textContent = "Behandler...";
+    btn.disabled = true;
+    btn.textContent = "Behandler...";
     statusEl.style.display = "none";
 
     const ordreId = Date.now().toString().slice(-6);
-    const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-    const produktliste = cart.map(item =>
-        `${item.name} × ${item.qty} — ${item.price * item.qty} kr`
-    ).join("\n");
+    const total   = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+    const dato    = new Date();
 
     try {
-        // Oppdater lager i Firestore for hvert produkt
-        await Promise.all(cart.map(item =>
-            updateDoc(doc(db, "products", item.id), {
-                stock: increment(-item.qty)
-            })
+        // Reduser lager
+        await Promise.all(cart.map(i =>
+            updateDoc(doc(db, "products", i.id), { stock: increment(-i.qty) })
         ));
 
-        // Send én samle-epost
+        // Lagre ordre i Firestore
+        await addDoc(collection(db, "orders"), {
+            ordreId,
+            email,
+            produkter: cart.map(i => ({
+                id:     i.id,
+                navn:   i.name,
+                antall: i.qty,
+                pris:   i.price * i.qty
+            })),
+            totalt: total,
+            status: "ny",
+            dato:   dato.toISOString(),
+            datoVist: dato.toLocaleDateString("no-NO", {
+                day: "numeric", month: "long", year: "numeric",
+                hour: "2-digit", minute: "2-digit"
+            })
+        });
+
+        // Send e-post
         await window.emailjs.send("service_q00gteb", "template_bnzv2ok", {
             to_email:     email,
-            product_name: produktliste,
+            product_name: cart.map(i => `${i.name} × ${i.qty} — ${i.price * i.qty} kr`).join("\n"),
             price:        `${total} kr totalt`,
             image_url:    cart[0]?.imageUrl || "",
             order_id:     ordreId
         });
 
-        // Tøm handlekurven
+        const confirmed = [...cart];
         saveCart([]);
+        showConfirmation(confirmed, email, ordreId);
 
-        statusEl.textContent = "Takk! Bestillingsbekreftelse er sendt til din e-post. Sjekk spam hvis du ikke finner den.";
-        statusEl.style.color = "#517033";
-        statusEl.style.display = "block";
-
-        setTimeout(() => {
-            renderCart();
-            orderBtn.disabled = false;
-            orderBtn.textContent = "Fullfør bestilling";
-            statusEl.style.display = "none";
-        }, 4000);
-
-    } catch (error) {
-        console.error("Bestillingsfeil:", error);
+    } catch (err) {
+        console.error(err);
         statusEl.textContent = "Noe gikk galt. Ta kontakt med oss direkte.";
         statusEl.style.color = "#e63946";
         statusEl.style.display = "block";
-        orderBtn.disabled = false;
-        orderBtn.textContent = "Prøv igjen";
+        btn.disabled = false;
+        btn.textContent = "Prøv igjen";
     }
 });
 
-// TOAST
 function showToast(msg) {
     const t = document.getElementById("toast");
+    if (!t) return;
     t.textContent = msg;
     t.classList.add("show");
     setTimeout(() => t.classList.remove("show"), 3000);
 }
 
-// INIT
 renderCart();

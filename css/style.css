@@ -24,6 +24,7 @@
 html {
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
+    overflow-x: hidden;
 }
 
 body {
@@ -32,6 +33,7 @@ body {
     color: var(--dark);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
 }
 
 h1,
@@ -501,6 +503,7 @@ header.scrolled {
     width: 100%;
     max-height: 90vh;
     overflow-y: auto;
+    overflow-x: hidden;
     box-shadow: var(--shadow-lg);
     animation: modalIn 0.3s ease;
 }
@@ -582,6 +585,8 @@ header.scrolled {
     color: #5a5455;
     line-height: 1.8;
     margin-bottom: 20px;
+    word-break: break-word;
+    overflow-wrap: break-word;
 }
 
 .modal-stock {
@@ -843,6 +848,15 @@ header.scrolled {
 .footer {
     background: var(--dark);
     color: rgba(255, 255, 255, 0.7);
+    padding: 0;
+    margin: 0;
+}
+
+.footer::before {
+    content: '';
+    display: block;
+    height: 40px;
+    background: var(--dark);
 }
 
 .footer-map {
@@ -961,16 +975,8 @@ header.scrolled {
     cursor: pointer;
 }
 
-.scroll-top-button.visible {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-.scroll-top-button:hover {
-    background: var(--green);
-    color: var(--white);
-}
+.scroll-top-button.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.scroll-top-button:hover { background: var(--green); color: var(--white); }
 
 /* ===== animasjoner kan vurdere å fjerne senere ===== */
 .fade-up {
@@ -979,33 +985,14 @@ header.scrolled {
     transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-.fade-up.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
 
-/* skrollbar paser nettsidens stil bedre */
-::-webkit-scrollbar {
-    width: 7px;
-}
-
-::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--beige);
-    border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: #b0a79b;
-}
-
-::selection {
-    background: rgba(81, 112, 51, 0.15);
-    color: var(--dark);
-}
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--beige); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #b0a79b; }
+::selection { background: rgba(81, 112, 51, 0.15); color: var(--dark); }
 
 /* ===== RESPONSIV ===== */
 @media (max-width: 900px) {

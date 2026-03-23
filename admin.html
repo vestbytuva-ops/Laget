@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin – LAGET</title>
-    <link rel="preconnect" href="./asset/android-chrome-192x192.png">
     <link rel="apple-touch-icon" sizes="180x180" href="./asset/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="./asset/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="./asset/favicon-16x16.png">
@@ -17,9 +16,7 @@
     <div id="loginPage">
         <div class="login-card">
             <div class="login-logo">
-                <div>
-                    <span class="logo-text">LAGET</span>
-                </div>
+                <span class="logo-text">LAGET</span>
             </div>
             <h2>Logg inn</h2>
             <p class="login-sub">Kun for admin</p>
@@ -33,9 +30,7 @@
                 <input type="password" id="loginPassword" placeholder="Passord" autocomplete="current-password">
             </div>
             <button class="login-submit-button" id="loginBtn">Logg inn</button>
-            <p class="login-back">
-                <a href="./index.html">Tilbake til nettsiden</a>
-            </p>
+            <p class="login-back"><a href="./index.html">Tilbake til nettsiden</a></p>
         </div>
     </div>
 
@@ -44,9 +39,7 @@
         <nav class="admin-navbar">
             <div class="admin-nav-inner">
                 <div class="admin-nav-logo">
-                    <div>
-                        <span class="logo-text">LAGET</span>
-                    </div>
+                    <span class="logo-text">LAGET</span>
                     <span class="admin-badge">Admin</span>
                 </div>
                 <div class="admin-nav-right">
@@ -58,6 +51,7 @@
         </nav>
 
         <main class="admin-main">
+
 
             <div class="stats-row" id="statsRow">
                 <div class="stat-card">
@@ -72,10 +66,13 @@
                     <div class="stat-num" id="statOutOfStock">0</div>
                     <div class="stat-label">Utsolgt</div>
                 </div>
+                <div class="stat-card">
+                    <div class="stat-num" id="statOrders">0</div>
+                    <div class="stat-label">Totalt ordrer</div>
+                </div>
             </div>
-
+    
             <div class="admin-grid">
-
                 <div class="card" id="formCard">
                     <div class="card-header">
                         <h3 id="formTitle">Legg til produkt</h3>
@@ -128,9 +125,22 @@
                         <div id="adminProductList"></div>
                     </div>
                 </div>
-
             </div>
 
+            <div class="orders-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Ordrer</h3>
+                        <div class="order-search-wrap">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            <input type="text" id="orderSearch" placeholder="Søk på e-post, dato eller klokkeslett...">
+                        </div>
+                    </div>
+                    <div class="card-body orders-body">
+                        <div id="orderList"></div>
+                    </div>
+                </div>
+            </div>
             <div class="gallery-admin-section">
                 <div class="card">
                     <div class="card-header">
@@ -161,7 +171,6 @@
     </div>
 
     <div class="toast" id="toast"></div>
-
     <script type="module" src="./js/admin.js"></script>
 </body>
 </html>

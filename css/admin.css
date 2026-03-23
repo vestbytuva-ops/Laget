@@ -92,9 +92,8 @@ img {
 .login-logo {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 32px;
     justify-content: center;
+    margin-bottom: 32px;
 }
 
 .logo-text {
@@ -102,15 +101,6 @@ img {
     font-weight: 700;
     font-size: 1.2rem;
     letter-spacing: 0.12em;
-}
-
-.logo-sub {
-    font-family: 'Josefin Sans', sans-serif;
-    font-size: 0.55rem;
-    letter-spacing: 0.15em;
-    color: var(--beige);
-    display: block;
-    margin-top: -2px;
 }
 
 .login-card h2 {
@@ -159,7 +149,6 @@ img {
 .login-submit-button:hover {
     background: var(--green-hover);
     transform: translateY(-1px);
-    box-shadow: 0 4px 16px rgba(81, 112, 51, 0.3);
 }
 
 .login-back {
@@ -320,7 +309,38 @@ img {
     padding: 36px 24px;
 }
 
-/* ===== GRID – like brede og like høye ===== */
+/* ===== STATISTIKK ===== */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.stat-num {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--green);
+}
+
+.stat-label {
+    font-size: 0.78rem;
+    color: #5a5455;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* ===== PRODUKTGRID ===== */
 .admin-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -441,37 +461,6 @@ img {
     margin-top: 20px;
 }
 
-/* ===== STATISTIKK ===== */
-.stats-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 28px;
-}
-
-.stat-card {
-    background: var(--white);
-    border-radius: var(--radius);
-    padding: 20px;
-    box-shadow: var(--shadow);
-    text-align: center;
-}
-
-.stat-num {
-    font-family: 'Josefin Sans', sans-serif;
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--green);
-}
-
-.stat-label {
-    font-size: 0.78rem;
-    color: #5a5455;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-}
-
 /* ===== PRODUKTLISTE ===== */
 .product-list-item {
     display: flex;
@@ -573,21 +562,7 @@ img {
     color: #c0392b;
 }
 
-.empty-state {
-    text-align: center;
-    padding: 40px 20px;
-    color: #5a5455;
-    font-size: 0.88rem;
-}
-
-.empty-state svg {
-    width: 40px;
-    height: 40px;
-    stroke: var(--beige);
-    margin: 0 auto 12px;
-}
-
-/* ===== VIS FLERE-KNAPP ===== */
+/* ===== VIS FLERE ===== */
 .show-more-btn {
     display: flex;
     align-items: center;
@@ -611,6 +586,172 @@ img {
     border-color: var(--green);
     color: var(--green);
     background: rgba(81, 112, 51, 0.03);
+}
+
+/* ===== TOM TILSTAND ===== */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #5a5455;
+    font-size: 0.88rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.empty-state svg {
+    width: 40px;
+    height: 40px;
+    stroke: var(--beige);
+}
+
+/* ===== ORDRER ===== */
+.orders-section {
+    margin-top: 28px;
+}
+
+.orders-body {
+    padding: 16px;
+}
+
+.order-search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--light-beige);
+    border-radius: 50px;
+    padding: 7px 14px;
+    border: 1.5px solid var(--beige);
+    transition: var(--transition);
+    min-width: 260px;
+}
+
+.order-search-wrap:focus-within {
+    border-color: var(--green);
+    background: var(--white);
+}
+
+.order-search-wrap svg {
+    stroke: #5a5455;
+    flex-shrink: 0;
+}
+
+.order-search-wrap input {
+    border: none;
+    background: transparent;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.82rem;
+    color: var(--dark);
+    outline: none;
+    width: 100%;
+}
+
+.order-search-wrap input::placeholder {
+    color: #aaa;
+}
+
+.order-item {
+    border: 1.5px solid var(--light-beige);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 10px;
+    transition: var(--transition);
+}
+
+.order-item:hover {
+    border-color: var(--beige);
+}
+
+.order-item-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.order-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.order-id {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--dark);
+    letter-spacing: 0.04em;
+}
+
+.order-email {
+    font-size: 0.82rem;
+    color: var(--green);
+    font-weight: 600;
+}
+
+.order-date {
+    font-size: 0.72rem;
+    color: #5a5455;
+}
+
+.order-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.order-status-badge {
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+}
+
+.status-ny {
+    background: rgba(81, 112, 51, 0.12);
+    color: var(--green);
+}
+
+.status-behandles {
+    background: rgba(180, 140, 60, 0.15);
+    color: #8a6d20;
+}
+
+.status-sendt {
+    background: rgba(55, 138, 221, 0.12);
+    color: #185fa5;
+}
+
+.status-fullfort {
+    background: rgba(35, 31, 32, 0.08);
+    color: var(--dark);
+}
+
+.order-products {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.order-product-tag {
+    background: var(--light-beige);
+    color: var(--dark);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 50px;
+}
+
+.order-total {
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dark);
 }
 
 /* ===== GALLERI ===== */
@@ -640,10 +781,6 @@ img {
     border-bottom: 1px solid var(--light-beige);
     padding-bottom: 24px;
     margin-bottom: 8px;
-}
-
-.gallery-image-field {
-    grid-column: 1 / -1;
 }
 
 .gallery-list-body {
@@ -680,7 +817,7 @@ img {
     }
 
     .stats-row {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
@@ -690,7 +827,7 @@ img {
     }
 
     .stats-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
     }
 
     .admin-user-email {
@@ -699,5 +836,14 @@ img {
 
     .login-card {
         padding: 32px 24px;
+    }
+
+    .order-filter-tabs {
+        gap: 4px;
+    }
+
+    .order-filter-btn {
+        padding: 4px 10px;
+        font-size: 0.7rem;
     }
 }
