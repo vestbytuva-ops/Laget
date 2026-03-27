@@ -35,7 +35,14 @@ section {
 }
 
 .question h2 {
-    font-size 1.8rem;
+    font-size: large;
+
+}
+
+.answer {
+    max-height: 0;
+    overflow:hidden;
+    transition: max-height 1.4s ease;
 
 }
 
@@ -43,4 +50,28 @@ section {
     padding-top: 1rem;
     line-height: 1.6;
     font-size: 1.4rem;
+}
+
+.faq.active .answer {
+    max-height: 300px;
+    animation: fade 1s ease-in-out;
+}
+
+.faq.active svg {
+    transform: rotate(180deg);
+}
+
+svg {
+    transition: transform 0.5s ease-in;
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+        transform: translateY(-10px)
+    }
+
+    to {
+        transform: translateY(0px);
+    }
 }
