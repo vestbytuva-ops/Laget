@@ -120,15 +120,6 @@ header.scrolled {
     color: var(--dark);
 }
 
-.logo-sub {
-    font-family: 'Josefin Sans', sans-serif;
-    font-size: 0.55rem;
-    letter-spacing: 0.15em;
-    color: var(--beige);
-    display: block;
-    margin-top: -2px;
-}
-
 .nav-links {
     display: flex;
     gap: 36px;
@@ -171,7 +162,7 @@ header.scrolled {
 }
 
 /* ===== handlekurv ===== */
-.cart-icon-btn {
+.cart-icon-button {
     position: relative;
     display: flex;
     align-items: center;
@@ -183,7 +174,7 @@ header.scrolled {
     transition: var(--transition);
 }
 
-.cart-icon-btn:hover {
+.cart-icon-button:hover {
     background: rgba(35, 31, 32, 0.07);
     color: var(--dark);
 }
@@ -882,11 +873,6 @@ header.scrolled {
     font-size: 1.3rem;
     margin-bottom: 4px;
     display: block;
-}
-
-.footer-brand .logo-sub {
-    color: var(--beige);
-    margin-bottom: 14px;
 }
 
 .footer-brand p {
