@@ -163,14 +163,14 @@ header.scrolled {
     width: 100%;
 }
 
-/* ===== NAV RIGHT (cart + hamburger) ===== */
+/* ===== (cart + hamburger) ===== */
 .nav-right {
     display: flex;
     align-items: center;
     gap: 8px;
 }
 
-/* ===== HANDLEKURV IKON ===== */
+/* ===== handlekurv ===== */
 .cart-icon-btn {
     position: relative;
     display: flex;
@@ -206,7 +206,7 @@ header.scrolled {
     line-height: 1;
 }
 
-/* ===== NAV HAMBURGER-KNAPP ===== */
+/* ===== nav hamburger knapp ===== */
 .nav-menu-button {
     display: none;
     flex-direction: column;
@@ -239,7 +239,7 @@ header.scrolled {
     transform: rotate(-45deg) translate(5px, -5px);
 }
 
-/* ===== HERO ===== */
+/* ===== hero section ===== */
 .hero {
     position: relative;
     background: var(--light-beige);
@@ -305,7 +305,7 @@ header.scrolled {
     transform: translateY(-2px);
 }
 
-/* ===== SEKSJON FELLES ===== */
+/* ===== section (brukes egentlig universelt)  ===== */
 .products-section {
     padding: 90px 0;
     min-height: 100vh;
@@ -338,7 +338,7 @@ header.scrolled {
     color: #5a5455;
 }
 
-/* ===== FILTER-KNAPPER ===== */
+/* ===== filter søk eller knapp for produkter ===== */
 .filter-tabs {
     display: flex;
     justify-content: center;
@@ -371,7 +371,7 @@ header.scrolled {
     border-color: var(--green);
 }
 
-/* ===== PRODUKTGRID ===== */
+/* ===== layout for produkter ===== */
 .products-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
@@ -479,7 +479,7 @@ header.scrolled {
     color: var(--dark);
 }
 
-/* ===== PRODUKT-MODAL ===== */
+/* ===== produkt modal ===== */
 .modal-overlay {
     position: fixed;
     inset: 0;
@@ -616,7 +616,7 @@ header.scrolled {
     background: var(--dark);
 }
 
-/* ===== MODAL HANDLINGSKNAPP ===== */
+/* ===== modal handlingsknapp ===== */
 .modal-actions {
     margin-top: 20px;
     border-top: 1px solid var(--light-beige);
@@ -652,7 +652,7 @@ header.scrolled {
     transform: none;
 }
 
-/* ===== GALLERI / SLIDER ===== */
+/* ===== galleri ===== */
 .gallery-section {
     padding: 90px 0;
     min-height: 100vh;
@@ -780,7 +780,7 @@ header.scrolled {
     font-size: 0.92rem;
 }
 
-/* ===== OM OSS ===== */
+/* ===== om oss side ===== */
 .about-section {
     padding: 90px 0;
     min-height: 100vh;
@@ -844,7 +844,7 @@ header.scrolled {
     line-height: 1.6;
 }
 
-/* ===== FOOTER ===== */
+/* ===== footer === */
 .footer {
     background: var(--dark);
     color: rgba(255, 255, 255, 0.7);
@@ -928,7 +928,7 @@ header.scrolled {
     font-size: 0.8rem;
 }
 
-/* ===== TOAST ===== */
+/* popup melding */
 .toast {
     position: fixed;
     bottom: 32px;
@@ -952,7 +952,7 @@ header.scrolled {
     transform: translateX(-50%) translateY(0);
 }
 
-/* ===== TILBAKE TIL TOPPEN ===== */
+/* knapp til toppen */
 .scroll-top-button {
     position: fixed;
     bottom: 28px;
@@ -975,65 +975,24 @@ header.scrolled {
     cursor: pointer;
 }
 
-.scroll-top-button.visible {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
+.scroll-top-button.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+.scroll-top-button:hover { background: var(--green); color: var(--white); }
 
-.scroll-top-button:hover {
-    background: var(--green);
-    color: var(--white);
-}
-
-/* ===== ANIMASJONER ===== */
-body.modal-open {
-    overflow: hidden;
-    position: fixed;
-    width: 100%;
-    left: 0;
-    right: 0;
-}
-
-/* ===== ANIMASJONER ===== */
+/* ===== animasjoner kan vurdere å fjerne senere ===== */
 .fade-up {
     opacity: 0;
     transform: translateY(28px);
     transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-.fade-up.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.fade-up.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
 
 /* ===== SCROLLBAR ===== */
-::-webkit-scrollbar {
-    width: 7px;
-}
-
-::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--beige);
-    border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: #b0a79b;
-}
-
-::selection {
-    background: rgba(81, 112, 51, 0.15);
-    color: var(--dark);
-}
+::-webkit-scrollbar { width: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--beige); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #b0a79b; }
+::selection { background: rgba(81, 112, 51, 0.15); color: var(--dark); }
 
 /* ===== RESPONSIV ===== */
 @media (max-width: 900px) {
