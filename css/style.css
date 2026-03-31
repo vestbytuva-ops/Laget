@@ -1129,3 +1129,10 @@ header.scrolled {
         grid-template-columns: 1fr;
     }
 }
+
+@media (max-width: 900px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+@media (max-width: 768px) {
+    .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+}
