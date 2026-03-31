@@ -355,7 +355,7 @@ sliderWrapper?.addEventListener("touchend", e => {
     if (Math.abs(diff) > 50) goToSlide(currentSlide + (diff > 0 ? 1 : -1));
 });
 
-// ─── TOAST ────────────────────────────────────────────────────
+// toast
 
 function showToast(msg) {
     const t = document.getElementById("toast");
@@ -365,7 +365,10 @@ function showToast(msg) {
     setTimeout(() => t.classList.remove("show"), 3000);
 }
 
-// ─── INIT ─────────────────────────────────────────────────────
+// soon modal under enda ikke ferdig
+
+
+// init
 
 updateCartBadge();
 loadProductsFromFirestore();
