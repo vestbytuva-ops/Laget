@@ -388,6 +388,19 @@ function renderGalleryList(images) {
     });
 }
 
+// Testing open soon button
+
+function soonPopup() { 
+    const openSoon = document.getElementById("openSoon");
+
+    if (openSoon.style.display === "block") {
+        openSoon.style.display = "none";
+    } else {
+        openSoon.style.display = "block";
+    }
+}
+
+
 // ─── TOAST ────────────────────────────────────────────────────
 
 function showToast(msg) {
