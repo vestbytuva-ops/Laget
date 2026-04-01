@@ -365,9 +365,6 @@ function showToast(msg) {
     setTimeout(() => t.classList.remove("show"), 3000);
 }
 
-// soon modal under enda ikke ferdig
-
-
 // init
 
 updateCartBadge();

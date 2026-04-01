@@ -1143,7 +1143,7 @@ header.scrolled {
     height: 100%;
     background: rgba(255, 255, 255, 0.98);
     z-index: 9999;
-    display: none; /* Blir endret av JS */
+    display: none;
     flex-direction: column;
     justify-content: center;
     align-items: center;

@@ -15,11 +15,10 @@ const db = getFirestore(app);
 
 const openSoonEl = document.getElementById("openSoon");
 
-// Sjekk status i sanntid
 onSnapshot(doc(db, "settings", "storeStatus"), (doc) => {
     if (doc.exists() && doc.data().isOpenSoon === true) {
-        openSoonEl.style.display = "flex"; // Bruk flex for sentrering
-        document.body.style.overflow = "hidden"; // Hindre scrolling
+        openSoonEl.style.display = "flex";
+        document.body.style.overflow = "hidden";
     } else {
         openSoonEl.style.display = "none";
         document.body.style.overflow = "auto";
