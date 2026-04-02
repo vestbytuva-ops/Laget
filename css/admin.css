@@ -358,6 +358,7 @@ img {
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     overflow: hidden;
+    margin-top: 2rem;
 }
 
 .card-header {
