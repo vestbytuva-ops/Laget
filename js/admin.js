@@ -102,7 +102,7 @@ function startListening() {
         renderOrderList();
     });
 
-    // Butikkstatus (Soon Open Popup)
+    // status kan hende dette slettes senere
     onSnapshot(doc(db, "settings", "storeStatus"), (docSnap) => {
         const btn = document.getElementById("toggleSoonBtn");
         if (docSnap.exists()) {
@@ -122,7 +122,7 @@ document.getElementById("toggleSoonBtn").addEventListener("click", async () => {
     btn.disabled = true;
     
     try {
-        // Vi bruker setDoc med { merge: true } for å enten lage eller oppdatere dokumentet
+
         await setDoc(doc(db, "settings", "storeStatus"), {
             isOpenSoon: !isSoonOpenActive
         }, { merge: true });
