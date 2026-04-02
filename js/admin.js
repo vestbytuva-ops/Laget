@@ -107,10 +107,10 @@ function startListening() {
         const btn = document.getElementById("toggleSoonBtn");
         if (docSnap.exists()) {
             isSoonOpenActive = docSnap.data().isOpenSoon;
-            btn.textContent = isSoonOpenActive ? "Deaktiver 'Snart Åpner'" : "Aktiver 'Snart Åpner'";
+            btn.textContent = isSoonOpenActive ? "Deaktiver 'Åpne nettsiden'" : "Aktiver 'Snart Åpner'";
             btn.style.backgroundColor = isSoonOpenActive ? "#e74c3c" : "#27ae60";
         } else {
-            btn.textContent = "Aktiver 'Snart Åpner'";
+            btn.textContent = "Aktiver 'Lukk nettsiden'";
         }
     });
 }
