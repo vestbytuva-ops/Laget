@@ -61,7 +61,7 @@ document.getElementById("loginBtn").addEventListener("click", async () => {
     const btn      = document.getElementById("loginBtn");
 
     errorEl.classList.remove("show");
-    btn.textContent = "Logger inn...";
+    btn.textContent = "Logger inn";
     btn.disabled = true;
 
     try {
