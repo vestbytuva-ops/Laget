@@ -1153,3 +1153,43 @@ header.scrolled {
     text-align: center;
     padding: 20px;
 }
+        .footer-block {
+            background: #231f20;
+            border-radius: 16px;
+            padding: 36px 40px;
+            width: 100%;
+            max-width: 860px;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+        }
+        h4 {
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #ffffff;
+            margin-bottom: 18px;
+        }
+        .hours-table-wide {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.88rem;
+            table-layout: fixed;
+        }
+        .hours-table-wide th {
+            text-align: center;
+            padding: 10px 8px 6px;
+            font-weight: 700;
+            color: rgba(255,255,255,0.85);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.82rem;
+        }
+        .hours-table-wide td {
+            text-align: center;
+            padding: 10px 8px;
+            color: rgba(255,255,255,0.6);
+            font-variant-numeric: tabular-nums;
+        }
+        .hours-table-wide th.hours-closed,
+        .hours-table-wide td.hours-closed { opacity: 0.35; }
