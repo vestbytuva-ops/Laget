@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
-    getFirestore, collection, addDoc, deleteDoc, doc, updateDoc, onSnapshot, setDoc
+    getFirestore, collection, addDoc, deleteDoc, doc, updateDoc, onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import {
     getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
@@ -15,15 +15,15 @@ const firebaseConfig = {
     appId: "1:426757539416:web:4d2faf9bfc93f24a672c2d"
 };
 
-const app   = initializeApp(firebaseConfig);
-const db    = getFirestore(app);
-const auth  = getAuth(app);
+const app  = initializeApp(firebaseConfig);
+const db   = getFirestore(app);
+const auth = getAuth(app);
 
 let products     = [];
 let allOrders    = [];
 let editingId    = null;
 let visibleCount = 5;
-let isSoonOpenActive = false; // Status for popup
+let orderFilter  = "all";
 const PAGE_SIZE  = 5;
 
 const categoryLabels = {
@@ -34,9 +34,9 @@ const categoryLabels = {
 };
 
 const statusLabels = {
-    ny:         { label: "Ny",         cls: "status-ny" },
+    ny:        { label: "Ny",        cls: "status-ny" },
     behandles: { label: "Behandles", cls: "status-behandles" },
-    sendt:      { label: "Sendt",      cls: "status-sendt" },
+    sendt:     { label: "Sendt",     cls: "status-sendt" },
     fullfort:  { label: "Fullført",  cls: "status-fullfort" }
 };
 
@@ -61,7 +61,7 @@ document.getElementById("loginBtn").addEventListener("click", async () => {
     const btn      = document.getElementById("loginBtn");
 
     errorEl.classList.remove("show");
-    btn.textContent = "Logger inn";
+    btn.textContent = "Logger inn...";
     btn.disabled = true;
 
     try {
@@ -86,14 +86,12 @@ document.getElementById("logoutBtn").addEventListener("click", () => signOut(aut
 // ─── FIRESTORE LYTTERE ────────────────────────────────────────
 
 function startListening() {
-    // Produkter
     onSnapshot(collection(db, "products"), snapshot => {
         products = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
         renderProductList();
         updateStats();
     });
 
-    // Ordrer
     onSnapshot(collection(db, "orders"), snapshot => {
         allOrders = snapshot.docs
             .map(d => ({ id: d.id, ...d.data() }))
@@ -101,39 +99,7 @@ function startListening() {
         updateStats();
         renderOrderList();
     });
-
-    // status kan hende dette slettes senere
-    onSnapshot(doc(db, "settings", "storeStatus"), (docSnap) => {
-        const btn = document.getElementById("toggleSoonBtn");
-        if (docSnap.exists()) {
-            isSoonOpenActive = docSnap.data().isOpenSoon;
-            btn.textContent = isSoonOpenActive ? "Åpne nettsiden" : "Lukk nettsiden";
-            btn.style.backgroundColor = isSoonOpenActive ? "#e74c3c" : "#27ae60";
-        } else {
-            btn.textContent = "Aktiver 'Lukk nettsiden'";
-        }
-    });
 }
-
-// ─── BUTIKKSTATUS TOGGLE ──────────────────────────────────────
-
-document.getElementById("toggleSoonBtn").addEventListener("click", async () => {
-    const btn = document.getElementById("toggleSoonBtn");
-    btn.disabled = true;
-    
-    try {
-
-        await setDoc(doc(db, "settings", "storeStatus"), {
-            isOpenSoon: !isSoonOpenActive
-        }, { merge: true });
-        
-        showToast("Butikkstatus oppdatert!");
-    } catch (error) {
-        console.error("Feil ved oppdatering av status:", error);
-        showToast("Kunne ikke oppdatere status.");
-    }
-    btn.disabled = false;
-});
 
 // ─── STATISTIKK ───────────────────────────────────────────────
 
@@ -335,6 +301,22 @@ function renderOrderList() {
             <div class="order-products">${produkter}</div>
         </div>`;
     }).join("");
+
+    list.querySelectorAll(".order-status-select").forEach(sel => {
+        sel.addEventListener("change", async () => {
+            await updateDoc(doc(db, "orders", sel.dataset.id), { status: sel.value });
+            showToast("Status oppdatert!");
+        });
+    });
+
+    list.querySelectorAll(".order-delete-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+            if (confirm("Er du sikker på at du vil slette denne ordren?")) {
+                await deleteDoc(doc(db, "orders", btn.dataset.orderDelete));
+                showToast("Ordre slettet.");
+            }
+        });
+    });
 }
 
 // ─── GALLERI ──────────────────────────────────────────────────
@@ -410,9 +392,7 @@ function renderGalleryList(images) {
 
 function showToast(msg) {
     const t = document.getElementById("toast");
-    if (t) {
-        t.textContent = msg;
-        t.classList.add("show");
-        setTimeout(() => t.classList.remove("show"), 3000);
-    }
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 3000);
 }
