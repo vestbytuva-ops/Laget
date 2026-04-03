@@ -130,6 +130,7 @@ button {
     min-height: 100vh;
     min-height: 100dvh;
     width: 100%;
+    max-width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -142,13 +143,15 @@ button {
 }
 
 .hero h1 {
-    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    /* Senk 3.5rem til f.eks. 2.2rem for å få plass på mobil */
+    font-size: clamp(2.2rem, 9vw, 7.5rem); 
     font-weight: 700;
-    letter-spacing: -0.02em;
     color: var(--dark);
-    opacity: 0;
-    transform: translateY(30px);
-    animation: fadeUp 0.9s ease 0.5s forwards;
+    
+    /* Legg til dette for å sikre at lange ord kan brytes om nødvendig */
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    width: 100%;
 }
 
 .hero p {
