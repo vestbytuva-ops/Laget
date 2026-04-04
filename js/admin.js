@@ -40,7 +40,7 @@ const statusLabels = {
     fullfort:  { label: "Fullført",  cls: "status-fullfort" }
 };
 
-// ─── AUTH ─────────────────────────────────────────────────────
+// firebase auth
 
 onAuthStateChanged(auth, user => {
     if (user) {
@@ -83,7 +83,7 @@ document.getElementById("loginPassword").addEventListener("keydown", e => {
 
 document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
 
-// ─── FIRESTORE LYTTERE ────────────────────────────────────────
+// firestore listeners
 
 function startListening() {
     onSnapshot(collection(db, "products"), snapshot => {
@@ -101,7 +101,7 @@ function startListening() {
     });
 }
 
-// ─── STATISTIKK ───────────────────────────────────────────────
+// status for varer
 
 function updateStats() {
     document.getElementById("statTotal").textContent      = products.length;
@@ -110,7 +110,7 @@ function updateStats() {
     document.getElementById("statOrders").textContent     = allOrders.length;
 }
 
-// ─── PRODUKTSKJEMA ────────────────────────────────────────────
+// skjema for produkter
 
 document.getElementById("adminSave").addEventListener("click", async () => {
     const name     = document.getElementById("adminName").value.trim();
@@ -158,7 +158,7 @@ function resetForm() {
     document.querySelectorAll(".product-list-item").forEach(i => i.classList.remove("editing"));
 }
 
-// ─── PRODUKTLISTE ─────────────────────────────────────────────
+// produktliste
 
 function getStockStatus(stock) {
     if (stock <= 0) return { label: "Utsolgt",  cls: "out-of-stock" };
@@ -253,7 +253,7 @@ function editProduct(id) {
     document.getElementById("formCard").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-// ─── ORDRESØK ─────────────────────────────────────────────────
+// søke på ordre
 
 document.getElementById("orderSearch").addEventListener("input", () => renderOrderList());
 
@@ -319,7 +319,7 @@ function renderOrderList() {
     });
 }
 
-// ─── GALLERI ──────────────────────────────────────────────────
+// galleri
 
 document.getElementById("galleryAddBtn").addEventListener("click", () => {
     const form = document.getElementById("galleryUploadForm");
@@ -388,7 +388,7 @@ function renderGalleryList(images) {
     });
 }
 
-// ─── TOAST ────────────────────────────────────────────────────
+// popup/toast
 
 function showToast(msg) {
     const t = document.getElementById("toast");

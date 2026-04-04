@@ -143,12 +143,9 @@ button {
 }
 
 .hero h1 {
-    /* Senk 3.5rem til f.eks. 2.2rem for å få plass på mobil */
     font-size: clamp(2.2rem, 9vw, 7.5rem); 
     font-weight: 700;
     color: var(--dark);
-    
-    /* Legg til dette for å sikre at lange ord kan brytes om nødvendig */
     overflow-wrap: break-word;
     word-wrap: break-word;
     width: 100%;
