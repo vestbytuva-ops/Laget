@@ -20,7 +20,7 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// VARIABLER
+// variabler
 const productsContainer = document.getElementById("productsGrid");
 let products = [];
 let currentFilter = "alle";
@@ -32,7 +32,7 @@ const categoryLabels = {
     blomster: "Blomster"
 };
 
-// ─── HANDLEKURV ───────────────────────────────────────────────
+// handlekurv funksjon
 
 function getCart() {
     try { return JSON.parse(localStorage.getItem("laget_cart")) || []; }
@@ -76,7 +76,7 @@ function updateCartBadge() {
     }
 }
 
-// ─── FIRESTORE – PRODUKTER ────────────────────────────────────
+// Firebase firestore produkter
 
 function loadProductsFromFirestore() {
     onSnapshot(collection(db, "products"), (snapshot) => {
@@ -127,7 +127,7 @@ function loadProducts(filter = "alle") {
     });
 }
 
-// ─── MODAL ───────────────────────────────────────────────────
+// produkt modal
 
 function setEl(id, value, isHTML = false) {
     const el = document.getElementById(id);
@@ -201,7 +201,7 @@ document.getElementById("modalOverlay")?.addEventListener("click", e => {
     if (e.target === document.getElementById("modalOverlay")) closeModal();
 });
 
-// ─── FILTER-TABS ──────────────────────────────────────────────
+// filter for varer
 
 document.querySelectorAll(".products-filter-button").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -211,7 +211,7 @@ document.querySelectorAll(".products-filter-button").forEach(btn => {
     });
 });
 
-// ─── NAVBAR ───────────────────────────────────────────────────
+// navbar
 
 const navbar = document.getElementById("navbar");
 const hamburger = document.getElementById("hamburger");
@@ -254,13 +254,13 @@ document.getElementById("logo")?.addEventListener("click", function() {
     setTimeout(() => { tapCount = 0; }, 2000);
 });
 
-// ─── TILBAKE TIL TOPPEN ───────────────────────────────────────
+// tilbake til toppen knapp
 
 document.getElementById("backToTop")?.addEventListener("click", () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-// ─── FADE-UP ──────────────────────────────────────────────────
+// fade-up (kan hende dette skal fjernes)
 
 const fadeObserver = new IntersectionObserver((entries) => {
     entries.forEach(e => {
@@ -273,7 +273,7 @@ const fadeObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll(".fade-up").forEach(el => fadeObserver.observe(el));
 
-// ─── GALLERI / SLIDER ─────────────────────────────────────────
+// galleri med automatisk sliding
 
 let galleryImages = [];
 let currentSlide = 0;
