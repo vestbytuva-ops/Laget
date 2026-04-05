@@ -40,5 +40,5 @@ Made by the same people who made **HelseFactor** and **ORRO Bikes** - Tuvarakan 
 - **Dribbble** — Design inspiration
 - **Refactoring UI** — UI improvement principles
 
-> [!PLEASE NOTE]  
-> For demonstration purposes please visit our website published with the help of Cloudfare: lagetnettside.vestby-tuva.workers.dev
+> [!NOTE]  
+> For demonstration purposes visit our website published with the help of Cloudfare: lagetnettside.vestby-tuva.workers.dev
