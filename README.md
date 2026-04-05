@@ -22,6 +22,7 @@ Made by the same people who made **HelseFactor** and **ORRO Bikes** - Tuvarakan 
 *https://youtu.be/_LExTzOhe7s?si=b8PRcuS_Ng7lkxJ_
 *https://codepen.io/trending
 *https://tailadmin.com
+
 *Firebase Documentation, Firestore, Auth, Hosting
 *MDN Web Docs — HTML, CSS, JavaScript referanse
 *EmailJS Documentation — EMail without any backend
