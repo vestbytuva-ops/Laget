@@ -31,7 +31,7 @@ Made by the same people who made **HelseFactor** and **ORRO Bikes** - Tuvarakan 
 - **MDN Web Docs** — HTML, CSS, JavaScript reference
 - **EmailJS** — Send emails without a backend
 - **Google Fonts** — Josefin Sans, Nunito
-- **Unsplash** — Free images  
+- **Unsplash** — Free images
   > Used only for testing product features. Final images are from Ås VGS webpage.
 - **JavaScript.info** — Debugging and learning
 - **Google Maps Embed API** — Map in footer
@@ -39,3 +39,6 @@ Made by the same people who made **HelseFactor** and **ORRO Bikes** - Tuvarakan 
 - **Figma** — UI design and prototyping
 - **Dribbble** — Design inspiration
 - **Refactoring UI** — UI improvement principles
+
+> [!PLEASE NOTE]  
+> For demonstration purposes please visit our website published with the help of Cloudfare: lagetnettside.vestby-tuva.workers.dev
