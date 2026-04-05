@@ -22,16 +22,14 @@ Made by the same people who made **HelseFactor** and **ORRO Bikes** - Tuvarakan 
 https://youtu.be/_LExTzOhe7s?si=b8PRcuS_Ng7lkxJ_
 https://codepen.io/trending
 https://tailadmin.com
-Firebase Documentation — Firestore, Auth, Hosting
+Firebase Documentation, Firestore, Auth, Hosting
 MDN Web Docs — HTML, CSS, JavaScript referanse
-EmailJS Documentation — e-post fra nettleser uten backend
+EmailJS Documentation — EMail without any backend
 Google Fonts — Josefin Sans og Nunito
-Unsplash — gratis bakgrunnsbilder
-CSS-Tricks — flexbox, grid, animasjoner
-JavaScript.info — moderne JS-guide
-Can I Use — nettleserkompatibilitet for CSS/JS-funksjoner
-Google Maps Embed API — kartintegrasjon i footer
-Coolors — fargepalettgenerator
-Figma — prototyping og design
-Dribbble — designinspirasjon
-Refactoring UI — praktisk UI-designbok
+Unsplash — Free Images (used only when testing adding product, all picture found on the website is directly from Ås VGS webpage).
+JavaScript.info — debugging 
+Google Maps Embed API — api for map in the footer
+Coolors — color generator
+Figma — making a prototype and designing UI
+Dribbble - inspiration
+Refactoring UI — UI
