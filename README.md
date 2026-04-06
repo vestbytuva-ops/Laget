@@ -10,7 +10,11 @@ Made by the same people who made **HelseFactor** and **ORRO Bikes** - Tuvarakan 
 * Admin panel (Ctrl + Shift + A) to add, edit, or delete products
 * Responsive design for mobile and desktop
 * Stock indicators: "In Stock", "Low Stock", "Out of Stock"
-* Optional Firebase integration for dynamic data storage
+* Firebase integration for dynamic data storage
+
+>[!NOTE]
+>The section **Features** is written by AI
+
 ## Technologies Used
 
 * HTML5, CSS3, JavaScript (Vanilla)
