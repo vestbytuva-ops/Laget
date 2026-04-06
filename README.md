@@ -44,6 +44,7 @@ Made by the same people who made **HelseFactor** and **ORRO Bikes** - Tuvarakan 
 - **Figma** — UI design and prototyping
 - **Dribbble** — Design inspiration
 - **Refactoring UI** — UI improvement principles
+- **Chatbase** - AI assistent (50 free credits per month)
 
 > [!NOTE]  
 > For demonstration purposes visit our website published with the help of Cloudfare: https://lagetnettside.vestby-tuva.workers.dev
