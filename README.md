@@ -17,15 +17,15 @@ Made by the same people who made **HelseFactor** and **ORRO Bikes** - Tuvarakan 
 * Firebase Firestore for product storage
 * Netlify for hosting
 
-## Sources Used
+# Sources Used
 
-# Resources
+## Resources
 
 - [YouTube Tutorial](https://youtu.be/_LExTzOhe7s?si=b8PRcuS_Ng7IkxJ)
 - [CodePen (Trending)](https://codepen.io/trending)
 - [TailAdmin](https://tailadmin.com)
 
-# Documentation & Tools
+## Documentation & Tools
 
 - **Firebase** — Firestore, Auth, Hosting
 - **MDN Web Docs** — HTML, CSS, JavaScript reference
