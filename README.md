@@ -19,7 +19,8 @@ Made by the same people who made **HelseFactor** and **ORRO Bikes** - Tuvarakan 
 
 * HTML5, CSS3, JavaScript (Vanilla)
 * Firebase Firestore for product storage
-* Netlify for hosting
+* Netlify for hosting -> due to credit reasons Netlify is no longer used in this project, however when the team's credit resets the website will be live on https://laget.netlify.app
+* Cloudfare for hosting
 
 # Sources Used
 
