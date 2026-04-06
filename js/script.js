@@ -365,6 +365,7 @@ function showToast(msg) {
     setTimeout(() => t.classList.remove("show"), 3000);
 }
 
+
 // init
 
 updateCartBadge();
