@@ -19,19 +19,26 @@ Made by the same people who made **HelseFactor** and **ORRO Bikes** - Tuvarakan 
 
 ## Sources Used
 
-https://youtu.be/_LExTzOhe7s?si=b8PRcuS_Ng7lkxJ_
-https://codepen.io/trending
-https://tailadmin.com
-Firebase Documentation — Firestore, Auth, Hosting
-MDN Web Docs — HTML, CSS, JavaScript referanse
-EmailJS Documentation — e-post fra nettleser uten backend
-Google Fonts — Josefin Sans og Nunito
-Unsplash — gratis bakgrunnsbilder
-CSS-Tricks — flexbox, grid, animasjoner
-JavaScript.info — moderne JS-guide
-Can I Use — nettleserkompatibilitet for CSS/JS-funksjoner
-Google Maps Embed API — kartintegrasjon i footer
-Coolors — fargepalettgenerator
-Figma — prototyping og design
-Dribbble — designinspirasjon
-Refactoring UI — praktisk UI-designbok
+# Resources
+
+- [YouTube Tutorial](https://youtu.be/_LExTzOhe7s?si=b8PRcuS_Ng7IkxJ)
+- [CodePen (Trending)](https://codepen.io/trending)
+- [TailAdmin](https://tailadmin.com)
+
+# Documentation & Tools
+
+- **Firebase** — Firestore, Auth, Hosting
+- **MDN Web Docs** — HTML, CSS, JavaScript reference
+- **EmailJS** — Send emails without a backend
+- **Google Fonts** — Josefin Sans, Nunito
+- **Unsplash** — Free images
+  > Used only for testing product features. Final images are from Ås VGS webpage.
+- **JavaScript.info** — Debugging and learning
+- **Google Maps Embed API** — Map in footer
+- **Coolors** — Color generator
+- **Figma** — UI design and prototyping
+- **Dribbble** — Design inspiration
+- **Refactoring UI** — UI improvement principles
+
+> [!NOTE]  
+> For demonstration purposes visit our website published with the help of Cloudfare: lagetnettside.vestby-tuva.workers.dev
