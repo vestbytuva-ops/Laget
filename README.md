@@ -29,6 +29,7 @@ Made by the same people who made **HelseFactor** and **ORRO Bikes** - Tuvarakan 
 - [YouTube Tutorial](https://youtu.be/_LExTzOhe7s?si=b8PRcuS_Ng7IkxJ)
 - [CodePen (Trending)](https://codepen.io/trending)
 - [TailAdmin](https://tailadmin.com)
+- [GitHub Docs] https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
 
 ## Documentation & Tools
 
