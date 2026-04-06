@@ -803,12 +803,6 @@ header.scrolled {
     margin-bottom: 14px;
 }
 
-.about-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-}
-
 .about-card {
     background: var(--white);
     border-radius: var(--radius);
@@ -816,6 +810,9 @@ header.scrolled {
     text-align: center;
     box-shadow: var(--shadow);
     transition: var(--transition);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
 }
 
 .about-card:hover {
@@ -824,6 +821,7 @@ header.scrolled {
 }
 
 .about-card h4 {
+    color: var(--dark);
     font-size: 0.95rem;
     margin-bottom: 6px;
 }
