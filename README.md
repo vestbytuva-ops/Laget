@@ -41,4 +41,7 @@ Made by the same people who made **HelseFactor** and **ORRO Bikes** - Tuvarakan 
 - **Refactoring UI** — UI improvement principles
 
 > [!NOTE]  
-> For demonstration purposes visit our website published with the help of Cloudfare: lagetnettside.vestby-tuva.workers.dev
+> For demonstration purposes visit our website published with the help of Cloudfare: https://lagetnettside.vestby-tuva.workers.dev
+
+> [!WARNING]
+> Deployment on Netlify does not work, the cause for this problem is due to running out of credits.
